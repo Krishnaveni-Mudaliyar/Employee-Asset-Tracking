@@ -491,6 +491,54 @@ codeunit 50050 "Asset Tracking Mgt. Tests"
 
     // ---------- Helpers ----------
 
+    [Test]
+    [TransactionModel(TransactionModel::AutoRollback)]
+    procedure TestAfterAssignEventIsRaised()
+    var
+        AssetRequestHeader: Record "Asset Request Header";
+        AssetRequestLine: Record "Asset Request Line";
+        Asset: Record "Fixed Asset";
+        AssetAssignmentManagement: Codeunit "Asset Assignment Management";
+        Subscriber: Codeunit "Asset Events Test Subscriber";
+    begin
+        // [GIVEN] a subscriber bound to the events
+        BindSubscription(Subscriber);
+        CreateApprovedRequest(AssetRequestHeader, AssetRequestLine, 1);
+        CreateAsset(Asset);
+
+        // [WHEN] the asset is assigned
+        AssetAssignmentManagement.AssignAsset(AssetRequestLine, Asset."No.");
+
+        // [THEN] the subscriber received the after event
+        LibraryAssert.IsTrue(Subscriber.WasAfterAssignCalled(), 'The after-assign event should have been raised.');
+        UnbindSubscription(Subscriber);
+    end;
+
+    [Test]
+    [TransactionModel(TransactionModel::AutoRollback)]
+    procedure TestBeforeAssignEventCanHandleTheAssignment()
+    var
+        AssetRequestHeader: Record "Asset Request Header";
+        AssetRequestLine: Record "Asset Request Line";
+        Asset: Record "Fixed Asset";
+        AssetAssignmentManagement: Codeunit "Asset Assignment Management";
+        Subscriber: Codeunit "Asset Events Test Subscriber";
+    begin
+        // [GIVEN] a subscriber that marks the assignment as handled
+        Subscriber.SetSkipAssign(true);
+        BindSubscription(Subscriber);
+        CreateApprovedRequest(AssetRequestHeader, AssetRequestLine, 1);
+        CreateAsset(Asset);
+
+        // [WHEN] the asset is assigned
+        AssetAssignmentManagement.AssignAsset(AssetRequestLine, Asset."No.");
+
+        // [THEN] the standard logic was skipped: the asset is still Available
+        Asset.Get(Asset."No.");
+        LibraryAssert.AreEqual(Asset."Asset Status"::Available, Asset."Asset Status", 'A handled event should stop the standard assignment.');
+        UnbindSubscription(Subscriber);
+    end;
+
     local procedure CreateAsset(var Asset: Record "Fixed Asset")
     begin
         Asset.Init();

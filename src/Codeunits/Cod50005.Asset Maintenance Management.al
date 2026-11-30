@@ -4,6 +4,7 @@
     var
         Asset: Record "Fixed Asset";
         AssetMaintenance: Record "Asset Maintenance";
+        AssetEvents: Codeunit "Asset Events";
     begin
         Asset.Get(AssetNo);
 
@@ -22,6 +23,7 @@
 
         Asset."Asset Status" := Asset."Asset Status"::"Under Maintenance";
         Asset.Modify(true);
+        AssetEvents.OnAfterSendToMaintenance(AssetMaintenance, Asset);
     end;
 
     procedure CompleteMaintenance(var AssetMaintenance: Record "Asset Maintenance"; Cost: Decimal)

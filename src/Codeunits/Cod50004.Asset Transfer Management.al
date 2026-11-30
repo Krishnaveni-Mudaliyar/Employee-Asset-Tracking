@@ -7,7 +7,13 @@
         NewAssignment: Record "Asset Assignment";
         AssetTransfer: Record "Asset Transfer";
         Employee: Record Employee;
+        AssetEvents: Codeunit "Asset Events";
+        IsHandled: Boolean;
     begin
+        AssetEvents.OnBeforeTransferAsset(AssetNo, ToEmployeeNo, IsHandled);
+        if IsHandled then
+            exit;
+
         Asset.Get(AssetNo);
 
         if Asset."Asset Status" <> Asset."Asset Status"::Assigned then
@@ -46,5 +52,6 @@
             Asset."FA Location Code" := ToLocationCode;
         Asset."Responsible Employee" := ToEmployeeNo;
         Asset.Modify(true);
+        AssetEvents.OnAfterTransferAsset(AssetTransfer, Asset);
     end;
 }

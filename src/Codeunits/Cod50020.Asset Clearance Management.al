@@ -51,6 +51,7 @@ codeunit 50020 "Asset Clearance Management"
     procedure CompleteClearance(var ClearanceHeader: Record "Asset Clearance Header")
     var
         ClearanceLine: Record "Asset Clearance Line";
+        AssetEvents: Codeunit "Asset Events";
     begin
         ClearanceHeader.TestField(Status, ClearanceHeader.Status::Open);
 
@@ -67,6 +68,7 @@ codeunit 50020 "Asset Clearance Management"
         ClearanceHeader.Status := ClearanceHeader.Status::Cleared;
         ClearanceHeader."Cleared Date" := Today();
         ClearanceHeader.Modify(true);
+        AssetEvents.OnAfterClearanceCompleted(ClearanceHeader);
     end;
 
     procedure CancelClearance(var ClearanceHeader: Record "Asset Clearance Header")

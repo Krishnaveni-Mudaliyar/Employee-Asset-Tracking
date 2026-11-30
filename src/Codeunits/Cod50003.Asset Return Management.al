@@ -5,8 +5,14 @@
         Asset: Record "Fixed Asset";
         AssetAssignment: Record "Asset Assignment";
         AssetReturn: Record "Asset Return";
+        AssetEvents: Codeunit "Asset Events";
+        IsHandled: Boolean;
 
     begin
+        AssetEvents.OnBeforeReturnAsset(AssetNo, Condition, IsHandled);
+        if IsHandled then
+            exit;
+
         Asset.Get(AssetNo);
         if (Condition = Condition::Lost) and (Remarks = '') then
             Error('Enter a remark explaining how asset %1 was lost.', AssetNo);
@@ -45,6 +51,7 @@
         end;
 
         Asset.Modify(true);
+        AssetEvents.OnAfterReturnAsset(AssetReturn, Asset);
         NotifyRequesterOfReturn(AssetAssignment, AssetNo, Condition);
     end;
 
