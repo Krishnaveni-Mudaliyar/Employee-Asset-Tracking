@@ -20,6 +20,7 @@ permissionset 50000 "AST-ADMIN"
         tabledata "Asset Disposal" = RIMD,
         tabledata "Asset Notification" = RIMD,
         tabledata "Asset Cue" = RIMD,
+        tabledata "Asset Clearance Header" = R,
 
         // Codeunits — execute
         codeunit "Asset Setup Management" = X,
@@ -35,7 +36,7 @@ permissionset 50000 "AST-ADMIN"
         codeunit "Asset Disposal Management" = X,
         codeunit "Asset Tracking Mgt. Tests" = X,
         codeunit "Asset Notification Management" = X,
-              codeunit "Asset Alert Job" = X,
+        codeunit "Asset Alert Job" = X,
 
         // Pages — execute
         page "Asset Setup" = X,
@@ -63,7 +64,7 @@ permissionset 50000 "AST-ADMIN"
         page "Asset Maintenance Hist. FctBox" = X,
         page "Employee Active Asset Assign" = X,
         page "Asset Notifications" = X,
-         page "Asset Activities" = X,
+        page "Asset Activities" = X,
         page "Asset Headline" = X,
         page "Asset Role Center" = X,
 

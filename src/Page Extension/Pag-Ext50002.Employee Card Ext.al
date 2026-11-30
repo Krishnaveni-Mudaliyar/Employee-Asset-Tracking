@@ -59,6 +59,41 @@ pageextension 50002 "Employee Card Ext." extends "Employee Card"
                 RunPageLink = "Employee No." = field("No.");
                 ToolTip = 'Opens all asset assignments for this employee.';
             }
+            action(StartAssetClearance)
+            {
+                ApplicationArea = All;
+                Caption = 'Start Asset Clearance';
+                Image = ClearLog;
+                ToolTip = 'Starts the asset clearance for this employee. Every asset they currently hold becomes a line to return, transfer or mark not recovered.';
+
+                trigger OnAction()
+                var
+                    ClearanceHeader: Record "Asset Clearance Header";
+                    AssetClearanceManagement: Codeunit "Asset Clearance Management";
+                    ClearanceNo: Code[20];
+
+                begin
+                    ClearanceHeader.SetRange("Employee No.", Rec."No.");
+                    ClearanceHeader.SetRange(Status, ClearanceHeader.Status::Open);
+                    if ClearanceHeader.FindFirst() then begin
+                        Page.Run(Page::"Asset Clearance Card", ClearanceHeader);
+                        exit;
+                    end;
+
+                    ClearanceNo := AssetClearanceManagement.StartClearance(Rec."No.", Rec."Termination Date");
+                    ClearanceHeader.Get(ClearanceNo);
+                    Page.Run(Page::"Asset Clearance Card", ClearanceHeader);
+                end;
+            }
+            action(ShowClearances)
+            {
+                ApplicationArea = All;
+                Caption = 'Asset Clearances';
+                Image = History;
+                RunObject = page "Asset Clearance List";
+                RunPageLink = "Employee No." = field("No.");
+                ToolTip = 'Opens all asset clearances for this employee.';
+            }
         }
     }
 }

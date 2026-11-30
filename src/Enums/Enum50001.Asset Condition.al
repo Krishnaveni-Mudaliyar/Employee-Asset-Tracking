@@ -26,4 +26,8 @@ enum 50001 "Asset Condition"
     {
         Caption = 'Beyond Repair';
     }
+    value(6; Lost)
+    {
+        Caption = 'Lost';
+    }
 }

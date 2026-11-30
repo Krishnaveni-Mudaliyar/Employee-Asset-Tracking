@@ -34,4 +34,8 @@ enum 50000 "Asset Status"
     {
         Caption = 'Blocked';
     }
+    value(8; Lost)
+    {
+        Caption = 'Lost';
+    }
 }

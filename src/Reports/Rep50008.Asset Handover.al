@@ -23,6 +23,8 @@ report 50008 "Asset Handover"
             column(BrandCode; BrandCode) { }
             column(ModelNo; ModelNo) { }
             column(CompanyName; CompanyProperty.DisplayName()) { }
+            column(AcknowledgedStatus; Format(Acknowledged)) { }
+            column(AcknowledgedDate; Format("Acknowledged Date")) { }
 
             trigger OnAfterGetRecord()
             var

@@ -95,6 +95,27 @@ table 50011 "Asset Cue"
             CalcFormula = count("Fixed Asset" where(Blocked = const(false), "Warranty End Date" = field("Warranty Date Filter")));
             Editable = false;
         }
+        field(22; "Open Clearances"; Integer)
+        {
+            Caption = 'Open Clearances';
+            FieldClass = FlowField;
+            CalcFormula = count("Asset Clearance Header" where(Status = const(Open)));
+            Editable = false;
+        }
+        field(23; "Awaiting Acknowledgement"; Integer)
+        {
+            Caption = 'Awaiting Acknowledgement';
+            FieldClass = FlowField;
+            CalcFormula = count("Asset Assignment" where(Active = const(true), Acknowledged = const(false)));
+            Editable = false;
+        }
+        field(24; "Lost Assets"; Integer)
+        {
+            Caption = 'Lost Assets';
+            FieldClass = FlowField;
+            CalcFormula = count("Fixed Asset" where("Asset Status" = const(Lost)));
+            Editable = false;
+        }
         field(30; "Overdue Date Filter"; Date)
         {
             Caption = 'Overdue Date Filter';

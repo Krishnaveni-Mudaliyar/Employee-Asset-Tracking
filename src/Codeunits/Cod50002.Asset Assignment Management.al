@@ -5,8 +5,14 @@ codeunit 50002 "Asset Assignment Management"
         AssetRequestHeader: Record "Asset Request Header";
         Asset: Record "Fixed Asset";
         AssetAssignment: Record "Asset Assignment";
+        AssetEvents: Codeunit "Asset Events";
+        IsHandled: Boolean;
 
     begin
+        AssetEvents.OnBeforeAssignAsset(AssetRequestLine, AssetNo, IsHandled);
+        if IsHandled then
+            exit;
+
         AssetRequestHeader.Get(AssetRequestLine."Document No.");
         if AssetRequestHeader.Status <> AssetRequestHeader.Status::Approved then
             Error('Asset request %1 must be Approved before assets can be assigned.',
@@ -60,7 +66,9 @@ codeunit 50002 "Asset Assignment Management"
         AssetAssignment.Insert(true);
 
         Asset."Asset Status" := Asset."Asset Status"::Assigned;
+        Asset."Responsible Employee" := AssetRequestHeader."Employee No.";
         Asset.Modify(true);
+        AssetEvents.OnAfterAssignAsset(AssetAssignment, Asset);
 
         AssetRequestLine.Validate(
             "Assigned Quantity",
@@ -105,6 +113,29 @@ codeunit 50002 "Asset Assignment Management"
         until (Asset.Next() = 0) or (AssignedCount >= RemainingToAssign);
 
         exit(AssignedCount);
+    end;
+
+    procedure AcknowledgeHandover(var AssetAssignment: Record "Asset Assignment")
+    begin
+        AssetAssignment.TestField(Active, true);
+
+        if AssetAssignment.Acknowledged then
+            Error('Assignment %1 has already been acknowledged on %2.', AssetAssignment."No.", AssetAssignment."Acknowledged Date");
+
+        AssetAssignment.Acknowledged := true;
+        AssetAssignment."Acknowledged Date" := Today();
+        AssetAssignment."Acknowledged By" := CopyStr(UserId(), 1, MaxStrLen(AssetAssignment."Acknowledged By"));
+        AssetAssignment.Modify(true);
+    end;
+
+    procedure CountUnacknowledged(EmployeeNo: Code[20]): Integer
+    var
+        AssetAssignment: Record "Asset Assignment";
+    begin
+        AssetAssignment.SetRange("Employee No.", EmployeeNo);
+        AssetAssignment.SetRange(Active, true);
+        AssetAssignment.SetRange(Acknowledged, false);
+        exit(AssetAssignment.Count());
     end;
 
     local procedure NotifyRequesterOfAssignment(AssetRequestHeader: Record "Asset Request Header"; AssetNo: Code[20])

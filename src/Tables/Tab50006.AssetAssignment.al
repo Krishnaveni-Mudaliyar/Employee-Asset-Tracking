@@ -53,6 +53,22 @@ table 50006 "Asset Assignment"
         {
             Caption = 'Expected Return Date';
         }
+        field(11; Acknowledged; Boolean)
+        {
+            Caption = 'Acknowledged';
+            Editable = false;
+        }
+        field(12; "Acknowledged Date"; Date)
+        {
+            Caption = 'Acknowledged Date';
+            Editable = false;
+        }
+        field(13; "Acknowledged By"; Code[50])
+        {
+            Caption = 'Acknowledged By';
+            DataClassification = EndUserIdentifiableInformation;
+            Editable = false;
+        }
     }
     keys
     {

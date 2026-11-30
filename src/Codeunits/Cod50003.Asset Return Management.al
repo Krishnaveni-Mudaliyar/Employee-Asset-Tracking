@@ -8,6 +8,8 @@
 
     begin
         Asset.Get(AssetNo);
+        if (Condition = Condition::Lost) and (Remarks = '') then
+            Error('Enter a remark explaining how asset %1 was lost.', AssetNo);
 
         if Asset."Asset Status" <> Asset."Asset Status"::Assigned then
             Error('Asset %1 is not currently Assigned and cannot be returned.', AssetNo);
@@ -28,12 +30,18 @@
         AssetAssignment.Modify(true);
 
         Asset."Asset Condition" := Condition;
+        Clear(Asset."Responsible Employee");
 
         case Condition of
             Condition::New, Condition::Good, Condition::Fair:
                 Asset."Asset Status" := Asset."Asset Status"::Available;
             Condition::Damaged, Condition::"Under Repair", Condition::"Beyond Repair":
                 Asset."Asset Status" := Asset."Asset Status"::"Under Maintenance";
+            Condition::Lost:
+                begin
+                    Asset."Asset Status" := Asset."Asset Status"::Lost;
+                    Asset.Blocked := true;
+                end;
         end;
 
         Asset.Modify(true);
@@ -44,6 +52,7 @@
     var
         AssetRequestHeader: Record "Asset Request Header";
         AssetNotificationManagement: Codeunit "Asset Notification Management";
+        NotificationText: Text;
     begin
         if AssetAssignment."Document No." = '' then
             exit;
@@ -51,9 +60,14 @@
         if not AssetRequestHeader.Get(AssetAssignment."Document No.") then
             exit;
 
+        if Condition = Condition::Lost then
+            NotificationText := StrSubstNo('Asset %1 has been reported lost.', AssetNo)
+        else
+            NotificationText := StrSubstNo('Asset %1 has been returned (condition: %2).', AssetNo, Condition);
+
         AssetNotificationManagement.Notify(
             AssetRequestHeader."Requested By",
-            StrSubstNo('Asset %1 has been returned (condition: %2).', AssetNo, Condition),
+            NotificationText,
             AssetRequestHeader."No.");
     end;
 }

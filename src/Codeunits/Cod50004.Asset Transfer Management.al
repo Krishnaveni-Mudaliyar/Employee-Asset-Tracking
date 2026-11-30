@@ -44,6 +44,7 @@
 
         if ToLocationCode <> '' then
             Asset."FA Location Code" := ToLocationCode;
+        Asset."Responsible Employee" := ToEmployeeNo;
         Asset.Modify(true);
     end;
 }

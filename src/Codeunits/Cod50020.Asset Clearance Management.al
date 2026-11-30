@@ -100,29 +100,14 @@ codeunit 50020 "Asset Clearance Management"
             ClearanceLine.Action::"Not Recovered":
                 begin
                     ClearanceLine.TestField(Remarks);
-                    WriteOffAsset(ClearanceLine."Asset No.");
+                    AssetReturnManagement.ReturnAsset(
+                       ClearanceLine."Asset No.",
+                       Enum::"Asset Condition"::Lost,
+                       CopyStr(ClearanceLine.Remarks, 1, 250));
                 end;
         end;
 
         ClearanceLine."Resolved Date" := Today();
         ClearanceLine.Modify(true);
-    end;
-
-    local procedure WriteOffAsset(AssetNo: Code[20])
-    var
-        AssetAssignment: Record "Asset Assignment";
-        FixedAsset: Record "Fixed Asset";
-    begin
-        AssetAssignment.SetRange("Asset No.", AssetNo);
-        AssetAssignment.SetRange(Active, true);
-        if AssetAssignment.FindFirst() then begin
-            AssetAssignment.Active := false;
-            AssetAssignment.Modify(true);
-        end;
-
-        FixedAsset.Get(AssetNo);
-        FixedAsset."Asset Status" := FixedAsset."Asset Status"::Disposed;
-        FixedAsset.Blocked := true;
-        FixedAsset.Modify(true);
     end;
 }

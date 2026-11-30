@@ -61,6 +61,13 @@ page 50025 "Asset Activities"
                     DrillDownPageId = "Asset Disposal List";
                     ToolTip = 'Specifies the number of assets that have been disposed.';
                 }
+                field("Lost Assets"; Rec."Lost Assets")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageId = "Fixed Asset List";
+                    StyleExpr = LostStyle;
+                    ToolTip = 'Specifies the number of assets reported lost.';
+                }
             }
             cuegroup(ReturnsAndWarranty)
             {
@@ -91,6 +98,20 @@ page 50025 "Asset Activities"
                     ApplicationArea = All;
                     DrillDownPageId = "Asset Notifications";
                     ToolTip = 'Specifies the number of unread notifications for you.';
+                }
+                field("Open Clearances"; Rec."Open Clearances")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageId = "Asset Clearance List";
+                    StyleExpr = ClearanceStyle;
+                    ToolTip = 'Specifies the number of open asset clearances for employees who are leaving.';
+                }
+                field("Awaiting Acknowledgement"; Rec."Awaiting Acknowledgement")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageId = "Asset Assignment List";
+                    StyleExpr = AckStyle;
+                    ToolTip = 'Specifies the number of active assignments the employee has not yet confirmed receiving.';
                 }
             }
             cuegroup(QuickActions)
@@ -154,7 +175,7 @@ page 50025 "Asset Activities"
 
     trigger OnAfterGetRecord()
     begin
-        Rec.CalcFields("Pending Approvals", "Overdue Returns", "Expiring Warranties");
+        Rec.CalcFields("Pending Approvals", "Overdue Returns", "Expiring Warranties", "Open Clearances", "Awaiting Acknowledgement", "Lost Assets");
 
         PendingStyle := 'None';
         if Rec."Pending Approvals" > 0 then
@@ -167,8 +188,20 @@ page 50025 "Asset Activities"
         WarrantyStyle := 'Favorable';
         if Rec."Expiring Warranties" > 0 then
             WarrantyStyle := 'Ambiguous';
+
+        ClearanceStyle := 'Favorable';
+        if Rec."Open Clearances" > 0 then
+            ClearanceStyle := 'Ambiguous';
+
+        AckStyle := 'Favorable';
+        if Rec."Awaiting Acknowledgement" > 0 then
+            AckStyle := 'Ambiguous';
+
+        LostStyle := 'Favorable';
+        if Rec."Lost Assets" > 0 then
+            LostStyle := 'Unfavorable';
     end;
 
     var
-        PendingStyle, OverdueStyle, WarrantyStyle : Text;
+        PendingStyle, OverdueStyle, WarrantyStyle, ClearanceStyle, AckStyle, LostStyle : Text;
 }

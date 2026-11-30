@@ -53,6 +53,22 @@ page 50010 "Asset Assignment List"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Assigned By field.', Comment = '%';
                 }
+                field(Acknowledged; Rec.Acknowledged)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies whether the employee has confirmed receiving the asset.';
+                }
+                field("Acknowledged Date"; Rec."Acknowledged Date")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the date the employee confirmed receiving the asset.';
+                }
+                field("Acknowledged By"; Rec."Acknowledged By")
+                {
+                    ApplicationArea = All;
+                    Visible = false;
+                    ToolTip = 'Specifies the user who recorded the acknowledgement.';
+                }
             }
         }
     }
@@ -115,6 +131,22 @@ page 50010 "Asset Assignment List"
                     AssetTransferManagement.TransferAsset(
                         Rec."Asset No.", TransferAssetDialog.GetToEmployeeNo(),
                         TransferAssetDialog.GetToLocationCode(), TransferAssetDialog.GetRemarks());
+                    CurrPage.Update(false);
+                end;
+            }
+            action(AcknowledgeHandover)
+            {
+                ApplicationArea = All;
+                Caption = 'Acknowledge Handover';
+                Image = Approve;
+                Enabled = Rec.Active and (not Rec.Acknowledged);
+                ToolTip = 'Records that the employee has received this asset.';
+
+                trigger OnAction()
+                var
+                    AssetAssignmentManagement: Codeunit "Asset Assignment Management";
+                begin
+                    AssetAssignmentManagement.AcknowledgeHandover(Rec);
                     CurrPage.Update(false);
                 end;
             }

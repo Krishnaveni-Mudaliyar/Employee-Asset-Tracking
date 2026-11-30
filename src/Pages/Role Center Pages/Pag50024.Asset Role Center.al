@@ -89,7 +89,13 @@ page 50024 "Asset Role Center"
                     RunObject = page "Asset Stocktake List";
                     ToolTip = 'Opens the asset stocktakes.';
                 }
-
+                action(Clearances)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Asset Clearances';
+                    RunObject = page "Asset Clearance List";
+                    ToolTip = 'Opens the asset clearances for employees who are leaving.';
+                }
                 action(Disposals)
                 {
                     ApplicationArea = All;
