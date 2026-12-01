@@ -150,6 +150,86 @@ codeunit 50002 "Asset Assignment Management"
             AssetRequestHeader."No.");
     end;
 
+    procedure ExtendReturnDate(var AssetAssignment: Record "Asset Assignment"; NewReturnDate: Date; Reason: Text[250])
+    begin
+        AssetAssignment.TestField(Active, true);
+
+        if Reason = '' then
+            Error('Enter a reason for extending the return date.');
+
+        if NewReturnDate <= Today() then
+            Error('The new return date must be after today.');
+
+        if (AssetAssignment."Expected Return Date" <> 0D) and (NewReturnDate <= AssetAssignment."Expected Return Date") then
+            Error('The new return date must be later than the current one (%1).', AssetAssignment."Expected Return Date");
+
+        if AssetAssignment."Original Return Date" = 0D then
+            AssetAssignment."Original Return Date" := AssetAssignment."Expected Return Date";
+
+        AssetAssignment."Expected Return Date" := NewReturnDate;
+        AssetAssignment."Extension Count" += 1;
+        AssetAssignment."Last Extension Reason" := Reason;
+        AssetAssignment.Modify(true);
+    end;
+
+    procedure ReplaceAsset(var OldAssignment: Record "Asset Assignment"; NewAssetNo: Code[20]; ReturnCondition: Enum "Asset Condition"; Reason: Text[250])
+    var
+        NewAssignment: Record "Asset Assignment";
+        NewAsset: Record "Fixed Asset";
+        AssetReturnManagement: Codeunit "Asset Return Management";
+        OldAssignmentNo: Code[20];
+        EmployeeNo: Code[20];
+    begin
+        OldAssignment.TestField(Active, true);
+
+        if Reason = '' then
+            Error('Enter a reason for replacing the asset.');
+
+        if NewAssetNo = OldAssignment."Asset No." then
+            Error('Choose a different asset. The replacement cannot be the asset being replaced.');
+
+        CheckAssetIsAvailable(NewAssetNo);
+
+        OldAssignmentNo := OldAssignment."No.";
+        EmployeeNo := OldAssignment."Employee No.";
+
+        // 1. Return the old asset. This closes its assignment and sets its next status.
+        AssetReturnManagement.ReturnAsset(OldAssignment."Asset No.", ReturnCondition, Reason);
+
+        // 2. Open a new, linked assignment for the replacement.
+        NewAssignment.Init();
+        NewAssignment."Document No." := OldAssignment."Document No.";
+        NewAssignment."Document Line No." := OldAssignment."Document Line No.";
+        NewAssignment."Asset No." := NewAssetNo;
+        NewAssignment."Employee No." := EmployeeNo;
+        NewAssignment."Expected Return Date" := OldAssignment."Expected Return Date";
+        NewAssignment."Replaces Assignment No." := OldAssignmentNo;
+        NewAssignment."Replacement Reason" := Reason;
+        NewAssignment.Insert(true);
+
+        // 3. Mark the new asset as assigned to the same employee.
+        NewAsset.Get(NewAssetNo);
+        NewAsset."Asset Status" := NewAsset."Asset Status"::Assigned;
+        NewAsset."Responsible Employee" := EmployeeNo;
+        NewAsset.Modify(true);
+    end;
+
+    local procedure CheckAssetIsAvailable(AssetNo: Code[20])
+    var
+        Asset: Record "Fixed Asset";
+    begin
+        Asset.Get(AssetNo);
+
+        if Asset.Blocked then
+            Error('Asset %1 is blocked and cannot be assigned.', AssetNo);
+
+        if Asset.Inactive then
+            Error('Asset %1 is inactive in Fixed Assets and cannot be assigned.', AssetNo);
+
+        if Asset."Asset Status" <> Asset."Asset Status"::Available then
+            Error('Asset %1 is not Available (current status: %2).', AssetNo, Asset."Asset Status");
+    end;
+
     local procedure CloseHeaderIfFullyAssigned(var AssetRequestHeader: Record "Asset Request Header")
     var
         AssetRequestLine: Record "Asset Request Line";

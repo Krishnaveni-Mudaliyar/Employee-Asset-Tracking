@@ -4,6 +4,7 @@ page 50010 "Asset Assignment List"
     Caption = 'Asset Assignments';
     PageType = List;
     SourceTable = "Asset Assignment";
+    CardPageId = "Asset Assignment Card";
     UsageCategory = Lists;
     Editable = false;
 
@@ -43,6 +44,22 @@ page 50010 "Asset Assignment List"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the date the asset is expected to be returned.';
                 }
+                field("Original Return Date"; Rec."Original Return Date")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the first return date, before any extension.';
+                }
+                field("Extension Count"; Rec."Extension Count")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies how many times the return date has been extended.';
+                }
+                field("Last Extension Reason"; Rec."Last Extension Reason")
+                {
+                    ApplicationArea = All;
+                    Visible = false;
+                    ToolTip = 'Specifies the reason given for the most recent extension.';
+                }
                 field(Active; Rec.Active)
                 {
                     ApplicationArea = All;
@@ -68,6 +85,18 @@ page 50010 "Asset Assignment List"
                     ApplicationArea = All;
                     Visible = false;
                     ToolTip = 'Specifies the user who recorded the acknowledgement.';
+                }
+                field("Replaces Assignment No."; Rec."Replaces Assignment No.")
+                {
+                    ApplicationArea = All;
+                    Visible = false;
+                    ToolTip = 'Specifies the earlier assignment that this one replaced.';
+                }
+                field("Replacement Reason"; Rec."Replacement Reason")
+                {
+                    ApplicationArea = All;
+                    Visible = false;
+                    ToolTip = 'Specifies why the earlier asset was replaced.';
                 }
             }
         }
@@ -147,6 +176,55 @@ page 50010 "Asset Assignment List"
                     AssetAssignmentManagement: Codeunit "Asset Assignment Management";
                 begin
                     AssetAssignmentManagement.AcknowledgeHandover(Rec);
+                    CurrPage.Update(false);
+                end;
+            }
+            action(ExtendReturnDate)
+            {
+                ApplicationArea = All;
+                Caption = 'Extend Return Date';
+                Image = ChangeDate;
+                Enabled = Rec.Active;
+                ToolTip = 'Moves the expected return date forward and records why.';
+
+                trigger OnAction()
+                var
+                    AssetAssignmentManagement: Codeunit "Asset Assignment Management";
+                    ExtendAssignmentDialog: Page "Extend Assignment Dialog";
+                begin
+                    ExtendAssignmentDialog.SetCurrentDate(Rec."Expected Return Date");
+                    if ExtendAssignmentDialog.RunModal() <> Action::OK then
+                        exit;
+
+                    AssetAssignmentManagement.ExtendReturnDate(
+                        Rec,
+                        ExtendAssignmentDialog.GetNewReturnDate(),
+                        ExtendAssignmentDialog.GetReason());
+                    CurrPage.Update(false);
+                end;
+            }
+            action(ReplaceAsset)
+            {
+                ApplicationArea = All;
+                Caption = 'Replace Asset';
+                Image = ReplaceContact;
+                Enabled = Rec.Active;
+                ToolTip = 'Returns this asset and assigns a different one to the same employee.';
+
+                trigger OnAction()
+                var
+                    AssetAssignmentManagement: Codeunit "Asset Assignment Management";
+                    ReplaceAssetDialog: Page "Replace Asset Dialog";
+                begin
+                    ReplaceAssetDialog.SetAssetToReplace(Rec."Asset No.");
+                    if ReplaceAssetDialog.RunModal() <> Action::OK then
+                        exit;
+
+                    AssetAssignmentManagement.ReplaceAsset(
+                        Rec,
+                        ReplaceAssetDialog.GetNewAssetNo(),
+                        ReplaceAssetDialog.GetCondition(),
+                        ReplaceAssetDialog.GetReason());
                     CurrPage.Update(false);
                 end;
             }

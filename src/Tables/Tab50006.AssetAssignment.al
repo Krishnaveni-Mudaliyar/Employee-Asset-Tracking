@@ -69,6 +69,37 @@ table 50006 "Asset Assignment"
             DataClassification = EndUserIdentifiableInformation;
             Editable = false;
         }
+        field(14; "Original Return Date"; Date)
+        {
+            Caption = 'Original Return Date';
+            Editable = false;
+        }
+        field(15; "Extension Count"; Integer)
+        {
+            Caption = 'Extension Count';
+            Editable = false;
+        }
+        field(16; "Last Extension Reason"; Text[250])
+        {
+            Caption = 'Last Extension Reason';
+            Editable = false;
+        }
+        field(17; "Replaces Assignment No."; Code[20])
+        {
+            Caption = 'Replaces Assignment No.';
+            TableRelation = "Asset Assignment"."No.";
+            Editable = false;
+        }
+        field(18; "Replacement Reason"; Text[250])
+        {
+            Caption = 'Replacement Reason';
+            Editable = false;
+        }
+        field(19; "Assignment Type"; Enum "Asset Assignment Type")
+        {
+            Caption = 'Assignment Type';
+            Editable = false;
+        }
     }
     keys
     {
@@ -95,5 +126,20 @@ table 50006 "Asset Assignment"
 
         "Assigned By" := CopyStr(UserId(), 1, MaxStrLen("Assigned By"));
         "Created Date-Time" := CurrentDateTime();
+
+        UpdateAssignmentType();
+    end;
+
+    trigger OnModify()
+    begin
+        UpdateAssignmentType();
+    end;
+
+    local procedure UpdateAssignmentType()
+    begin
+        if "Expected Return Date" <> 0D then
+            "Assignment Type" := "Assignment Type"::Temporary
+        else
+            "Assignment Type" := "Assignment Type"::Permanent;
     end;
 }
