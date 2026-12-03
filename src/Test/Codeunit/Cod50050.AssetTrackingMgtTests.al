@@ -46,8 +46,7 @@ codeunit 50050 "Asset Tracking Mgt. Tests"
     [TEST]
     procedure TestSerialNoMustBeUnique()
     var
-        Asset1: Record "Fixed Asset";
-        Asset2: Record "Fixed Asset";
+        Asset1, Asset2 : Record "Fixed Asset";
 
     begin
         // [GIVEN] a fixed asset with a Serial No.

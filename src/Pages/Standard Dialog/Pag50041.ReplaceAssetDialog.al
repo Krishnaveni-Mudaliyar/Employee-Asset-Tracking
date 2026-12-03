@@ -58,9 +58,8 @@ page 50041 "Replace Asset Dialog"
         }
     }
     var
-        AssetToReplace: Code[20];
+        AssetToReplace, NewAssetNo : Code[20];
         ReturnCondition: Enum "Asset Condition";
-        NewAssetNo: Code[20];
         Reason: Text[250];
 
     trigger OnOpenPage()

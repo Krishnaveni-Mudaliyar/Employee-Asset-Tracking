@@ -106,8 +106,8 @@ pageextension 50001 "Fixed Asset List Ext" extends "Fixed Asset List"
                     FixedAsset: Record "Fixed Asset";
                     ReturnAssetDialog: Page "Return Asset Dialog";
                     AssetBulkManagement: Codeunit "Asset Bulk Management";
-                    Processed: Integer;
-                    Skipped: Integer;
+                    Processed, Skipped : Integer;
+
                 begin
                     CurrPage.SetSelectionFilter(FixedAsset);
                     if ReturnAssetDialog.RunModal() <> Action::OK then
@@ -135,8 +135,8 @@ pageextension 50001 "Fixed Asset List Ext" extends "Fixed Asset List"
                     FixedAsset: Record "Fixed Asset";
                     TransferAssetDialog: Page "Transfer Asset Dialog";
                     AssetBulkManagement: Codeunit "Asset Bulk Management";
-                    Processed: Integer;
-                    Skipped: Integer;
+                    Processed, Skipped : Integer;
+
                 begin
                     CurrPage.SetSelectionFilter(FixedAsset);
                     if TransferAssetDialog.RunModal() <> Action::OK then

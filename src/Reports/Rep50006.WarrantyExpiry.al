@@ -94,9 +94,7 @@ report 50006 "Warranty Expiry"
     end;
 
     var
-        DaysAhead: Integer;
+        DaysAhead, DaysLeft : Integer;
         IncludeExpired: Boolean;
-        DaysLeft: Integer;
-        WarrantyStatus: Text;
-        HolderName: Text;
+        WarrantyStatus, HolderName : Text;
 }

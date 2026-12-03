@@ -83,8 +83,8 @@ codeunit 50002 "Asset Assignment Management"
     procedure BulkAssignFromStock(var AssetRequestLine: Record "Asset Request Line"; ExpectedReturnDate: Date): Integer
     var
         Asset: Record "Fixed Asset";
-        RemainingToAssign: Integer;
-        AssignedCount: Integer;
+        RemainingToAssign, AssignedCount : Integer;
+
     begin
         RemainingToAssign := AssetRequestLine."Approved Quantity" - AssetRequestLine."Assigned Quantity";
 
@@ -178,8 +178,8 @@ codeunit 50002 "Asset Assignment Management"
         NewAssignment: Record "Asset Assignment";
         NewAsset: Record "Fixed Asset";
         AssetReturnManagement: Codeunit "Asset Return Management";
-        OldAssignmentNo: Code[20];
-        EmployeeNo: Code[20];
+        OldAssignmentNo, EmployeeNo : Code[20];
+
     begin
         OldAssignment.TestField(Active, true);
 

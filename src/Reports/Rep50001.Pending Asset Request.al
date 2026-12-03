@@ -27,7 +27,6 @@ report 50001 "Pending Asset Requests"
             begin
                 EmployeeName := GetEmployeeName("Employee No.");
             end;
-
         }
     }
 

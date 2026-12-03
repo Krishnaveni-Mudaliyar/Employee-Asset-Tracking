@@ -53,8 +53,8 @@ codeunit 50040 "Asset Demo Data"
         Header: Record "Asset Request Header";
         Line: Record "Asset Request Line";
         AssetAssignmentManagement: Codeunit "Asset Assignment Management";
-        Employee1: Code[20];
-        Employee2: Code[20];
+        Employee1, Employee2 : Code[20];
+
     begin
         Employee1 := GetEmployeeNo(1);
         Employee2 := GetEmployeeNo(2);

@@ -70,8 +70,7 @@ page 50037 "Asset Clearance Subpage"
     end;
 
     var
-        IsTransfer: Boolean;
-        IsReturn: Boolean;
+        IsTransfer, IsReturn : Boolean;
 
     local procedure SetFieldEditability()
     begin
