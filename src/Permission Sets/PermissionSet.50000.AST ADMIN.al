@@ -70,6 +70,7 @@ permissionset 50000 "AST-ADMIN"
         page "Asset Role Center" = X,
         page "Asset Assignment Card" = X,
         page "Asset Accessories Subpage" = X,
+        page "Asset Assignment Chart" = X,
 
         // Reports
         report "Asset Register" = X,
@@ -78,5 +79,6 @@ permissionset 50000 "AST-ADMIN"
         report "Overdue Assets" = X,
         report "Asset Handover" = X,
         report "Asset Return" = X,
+        report "Warranty Expiry" = X,
         report "Asset History" = X;
 }

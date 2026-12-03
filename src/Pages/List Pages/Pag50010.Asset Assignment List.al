@@ -98,6 +98,11 @@ page 50010 "Asset Assignment List"
                     Visible = false;
                     ToolTip = 'Specifies why the earlier asset was replaced.';
                 }
+                field("Assignment Type"; Rec."Assignment Type")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies whether the asset is permanent or on a temporary loan.';
+                }
             }
         }
     }

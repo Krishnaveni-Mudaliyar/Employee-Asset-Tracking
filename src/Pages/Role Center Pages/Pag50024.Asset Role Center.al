@@ -24,6 +24,10 @@ page 50024 "Asset Role Center"
             {
                 ApplicationArea = All;
             }
+            part(AssignmentChart; "Asset Assignment Chart")
+            {
+                ApplicationArea = All;
+            }
         }
     }
 
@@ -263,7 +267,6 @@ page 50024 "Asset Role Center"
                 RunObject = report "Asset Assignment History";
                 ToolTip = 'Opens the asset assignment history report.';
             }
-
             action(RepLabel)
             {
                 ApplicationArea = All;
@@ -271,6 +274,14 @@ page 50024 "Asset Role Center"
                 Image = BarCode;
                 RunObject = report "Asset Label";
                 ToolTip = 'Prints asset labels.';
+            }
+            action(RepWarranty)
+            {
+                ApplicationArea = All;
+                Caption = 'Warranty Expiry';
+                Image = Report;
+                RunObject = report "Warranty Expiry";
+                ToolTip = 'Lists assets whose warranty is about to end.';
             }
         }
     }

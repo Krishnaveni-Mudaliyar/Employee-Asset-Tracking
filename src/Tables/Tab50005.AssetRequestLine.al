@@ -116,6 +116,16 @@ table 50005 "Asset Request Line"
         {
             Caption = 'Status';
         }
+        field(10; "Expected Return Date"; Date)
+        {
+            Caption = 'Expected Return Date';
+
+            trigger OnValidate()
+            begin
+                if ("Expected Return Date" <> 0D) and ("Expected Return Date" < Today()) then
+                    Error('The expected return date cannot be in the past.');
+            end;
+        }
     }
     keys
     {

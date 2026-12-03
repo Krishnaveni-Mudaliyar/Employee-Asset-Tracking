@@ -63,6 +63,7 @@ codeunit 50002 "Asset Assignment Management"
         AssetAssignment."Document Line No." := AssetRequestLine."Line No.";
         AssetAssignment."Asset No." := AssetNo;
         AssetAssignment."Employee No." := AssetRequestHeader."Employee No.";
+        AssetAssignment."Expected Return Date" := AssetRequestLine."Expected Return Date";
         AssetAssignment.Insert(true);
 
         Asset."Asset Status" := Asset."Asset Status"::Assigned;

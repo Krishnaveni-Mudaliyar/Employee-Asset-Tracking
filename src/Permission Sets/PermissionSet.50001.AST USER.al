@@ -51,5 +51,6 @@ permissionset 50001 "AST-USER"
         page "Asset Status Chart" = X,
         page "Asset Assignment Card" = X,
         page "Asset Accessories Subpage" = X,
+        page "Asset Assignment Chart" = X,
         page "Asset Role Center" = X;
 }

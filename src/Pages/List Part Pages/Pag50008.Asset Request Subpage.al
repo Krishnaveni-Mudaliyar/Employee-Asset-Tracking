@@ -48,6 +48,11 @@ page 50008 "Asset Request Subpage"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Status field.', Comment = '%';
                 }
+                field("Expected Return Date"; Rec."Expected Return Date")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies when the asset must be returned. Leave blank if the asset stays with the employee.';
+                }
             }
         }
     }
