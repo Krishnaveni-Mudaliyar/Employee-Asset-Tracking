@@ -283,6 +283,30 @@ page 50024 "Asset Role Center"
                 RunObject = report "Warranty Expiry";
                 ToolTip = 'Lists assets whose warranty is about to end.';
             }
+            action(RepMaintenanceCost)
+            {
+                ApplicationArea = All;
+                Caption = 'Maintenance Cost';
+                Image = Report;
+                RunObject = report "Maintenance Cost";
+                ToolTip = 'Shows what each maintenance job cost, by asset and vendor.';
+            }
+            action(RepDisposalRegister)
+            {
+                ApplicationArea = All;
+                Caption = 'Disposal Register';
+                Image = Report;
+                RunObject = report "Disposal Register";
+                ToolTip = 'Lists the assets that have been disposed of, with reasons and dates.';
+            }
+            action(RepStocktakeVariance)
+            {
+                ApplicationArea = All;
+                Caption = 'Stocktake Variance';
+                Image = Report;
+                RunObject = report "Stocktake Variance";
+                ToolTip = 'Lists the assets that were missing or in the wrong place during a stocktake.';
+            }
         }
     }
 }

@@ -80,5 +80,8 @@ permissionset 50000 "AST-ADMIN"
         report "Asset Handover" = X,
         report "Asset Return" = X,
         report "Warranty Expiry" = X,
+        report "Maintenance Cost" = X,
+        report "Disposal Register" = X,
+        report "Stocktake Variance" = X,
         report "Asset History" = X;
 }
