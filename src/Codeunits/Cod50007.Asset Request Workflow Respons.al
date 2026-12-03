@@ -58,7 +58,7 @@
         var ResponseExecuted: Boolean;
         Variant: Variant;
         xVariant: Variant;
-        ResponseWorkflowSInstance: Record "Workflow Step Instance")
+        ResponseWorkflowStepInstance: Record "Workflow Step Instance")
     var
         AssetRequestHeader: Record "Asset Request Header";
     begin
