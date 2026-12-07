@@ -38,6 +38,7 @@ permissionset 50000 "AST-ADMIN"
         codeunit "Asset Tracking Mgt. Tests" = X,
         codeunit "Asset Notification Management" = X,
         codeunit "Asset Alert Job" = X,
+        codeunit "Asset Guided Experience" = X,
 
         // Pages — execute
         page "Asset Setup" = X,
@@ -71,6 +72,7 @@ permissionset 50000 "AST-ADMIN"
         page "Asset Assignment Card" = X,
         page "Asset Accessories Subpage" = X,
         page "Asset Assignment Chart" = X,
+        page "Asset Setup Wizard" = X,
 
         // Reports
         report "Asset Register" = X,
@@ -85,5 +87,6 @@ permissionset 50000 "AST-ADMIN"
         report "Stocktake Variance" = X,
         report "Asset Utilisation" = X,
         report "Asset No Dues Certificate" = X,
+        report "Assets by Category and Status" = X,
         report "Asset History" = X;
 }

@@ -32,6 +32,8 @@ codeunit 50018 "Asset Install"
             AssetSetup."Disposal Nos." := CreateSeries('ASTDSP', 'Asset Disposals', 'DSP0001');
         if AssetSetup."Stocktake Nos." = '' then
             AssetSetup."Stocktake Nos." := CreateSeries('ASTSTK', 'Asset Stocktakes', 'STK0001');
+        if AssetSetup."Clearance Nos." = '' then
+            AssetSetup."Clearance Nos." := CreateSeries('ASTCLR', 'Asset Clearances', 'CLR0001');
     end;
 
     local procedure CreateSeries(SeriesCode: Code[20];

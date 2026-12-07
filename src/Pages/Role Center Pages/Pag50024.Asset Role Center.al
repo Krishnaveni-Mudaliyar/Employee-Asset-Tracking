@@ -315,6 +315,14 @@ page 50024 "Asset Role Center"
                 RunObject = report "Asset Utilisation";
                 ToolTip = 'Shows how many days each asset was in use and how many it sat idle.';
             }
+            action(RepByCategory)
+            {
+                ApplicationArea = All;
+                Caption = 'Assets by Category and Status';
+                Image = Report;
+                RunObject = report "Assets by Category and Status";
+                ToolTip = 'Summarises how many assets are in each status, by category.';
+            }
         }
     }
 }
