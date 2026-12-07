@@ -307,6 +307,14 @@ page 50024 "Asset Role Center"
                 RunObject = report "Stocktake Variance";
                 ToolTip = 'Lists the assets that were missing or in the wrong place during a stocktake.';
             }
+            action(RepUtilisation)
+            {
+                ApplicationArea = All;
+                Caption = 'Asset Utilisation';
+                Image = Report;
+                RunObject = report "Asset Utilisation";
+                ToolTip = 'Shows how many days each asset was in use and how many it sat idle.';
+            }
         }
     }
 }

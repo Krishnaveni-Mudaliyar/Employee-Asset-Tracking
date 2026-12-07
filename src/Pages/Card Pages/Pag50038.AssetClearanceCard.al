@@ -134,6 +134,21 @@ page 50038 "Asset Clearance Card"
                     CurrPage.Update(false);
                 end;
             }
+            action(PrintNoDues)
+            {
+                ApplicationArea = All;
+                Caption = 'No Dues Certificate';
+                Image = Print;
+                ToolTip = 'Prints the asset no dues certificate for this clearance.';
+
+                trigger OnAction()
+                var
+                    ClearanceHeader: Record "Asset Clearance Header";
+                begin
+                    ClearanceHeader.SetRange("No.", Rec."No.");
+                    Report.Run(Report::"Asset No Dues Certificate", true, false, ClearanceHeader);
+                end;
+            }
         }
     }
     trigger OnAfterGetRecord()

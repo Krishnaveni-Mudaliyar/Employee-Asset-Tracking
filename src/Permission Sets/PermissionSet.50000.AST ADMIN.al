@@ -83,5 +83,7 @@ permissionset 50000 "AST-ADMIN"
         report "Maintenance Cost" = X,
         report "Disposal Register" = X,
         report "Stocktake Variance" = X,
+        report "Asset Utilisation" = X,
+        report "Asset No Dues Certificate" = X,
         report "Asset History" = X;
 }
