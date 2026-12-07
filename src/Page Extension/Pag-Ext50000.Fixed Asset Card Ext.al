@@ -63,6 +63,11 @@ pageextension 50000 "Fixed Asset Card Ext" extends "Fixed Asset Card"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Warranty End Date field.', Comment = '%';
                 }
+                field("Tracking Only"; Rec."Tracking Only")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies that this item is tracked for custody only. It is not capitalised, so it has no depreciation book and posts nothing.';
+                }
             }
         }
         addlast(FactBoxes)

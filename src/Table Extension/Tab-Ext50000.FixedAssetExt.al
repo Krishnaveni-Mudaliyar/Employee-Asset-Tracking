@@ -139,6 +139,11 @@ tableextension 50000 "Fixed Asset Ext" extends "Fixed Asset"
             Caption = 'Warranty End Date';
             DataClassification = CustomerContent;
         }
+        field(50212; "Tracking Only"; Boolean)
+        {
+            Caption = 'Tracking Only';
+            DataClassification = CustomerContent;
+        }
 
         modify("Serial No.")
         {

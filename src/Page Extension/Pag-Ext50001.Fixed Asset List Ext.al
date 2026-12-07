@@ -29,6 +29,11 @@ pageextension 50001 "Fixed Asset List Ext" extends "Fixed Asset List"
                 ApplicationArea = All;
                 ToolTip = 'Specifies the value of the IT Asset Condition field.', Comment = '%';
             }
+            field("Tracking Only"; Rec."Tracking Only")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies that this item is tracked for custody only and is not capitalised.';
+            }
         }
     }
     actions
@@ -172,6 +177,45 @@ pageextension 50001 "Fixed Asset List Ext" extends "Fixed Asset List"
 
                     Created := AssetExcelImport.ImportFromStream(InStr);
                     Message('%1 asset(s) imported.', Created);
+                    CurrPage.Update(false);
+                end;
+            }
+            action(ShowTrackingOnly)
+            {
+                ApplicationArea = All;
+                Caption = 'Tracking Only';
+                Image = FilterLines;
+                ToolTip = 'Shows only items that are tracked for custody and not capitalised.';
+
+                trigger OnAction()
+                begin
+                    Rec.SetRange("Tracking Only", true);
+                    CurrPage.Update(false);
+                end;
+            }
+            action(ShowCapitalised)
+            {
+                ApplicationArea = All;
+                Caption = 'Capitalised Only';
+                Image = FilterLines;
+                ToolTip = 'Shows only capitalised fixed assets.';
+
+                trigger OnAction()
+                begin
+                    Rec.SetRange("Tracking Only", false);
+                    CurrPage.Update(false);
+                end;
+            }
+            action(ShowAllAssets)
+            {
+                ApplicationArea = All;
+                Caption = 'Show All';
+                Image = ClearFilter;
+                ToolTip = 'Removes the tracking filter.';
+
+                trigger OnAction()
+                begin
+                    Rec.SetRange("Tracking Only");
                     CurrPage.Update(false);
                 end;
             }
