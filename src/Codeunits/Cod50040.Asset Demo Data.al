@@ -46,6 +46,10 @@ codeunit 50040 "Asset Demo Data"
         InsertAsset('iPhone 15 (B)', 'DEMO-MOBILE', 'DEMO-MOB-STD', 'DEMO-APPLE', 'IP15', 'DEMO-SN-007', 'TAG-007', 80000, CalcDate('<-1M>', Today()), "Asset Status"::Disposed);
         InsertAsset('Cordless Drill', 'DEMO-TOOLS', 'DEMO-TOOL-HND', 'DEMO-BOSCH', 'GSR18', 'DEMO-SN-008', 'TAG-008', 9000, InYear, "Asset Status"::Available);
         InsertAsset('Torque Wrench', 'DEMO-TOOLS', 'DEMO-TOOL-HND', 'DEMO-BOSCH', 'TW200', 'DEMO-SN-009', 'TAG-009', 6000, InYear, "Asset Status"::Available);
+        InsertAsset('Torque Wrench', 'DEMO-TOOLS', 'DEMO-TOOL-HND', 'DEMO-BOSCH', 'TW200', 'DEMO-SN-009', 'TAG-009', 6000, InYear, "Asset Status"::Available);
+
+        MarkTrackingOnly('DEMO-SN-008');
+        MarkTrackingOnly('DEMO-SN-009');
     end;
 
     local procedure CreateRequestsAndAssignments()
@@ -74,6 +78,10 @@ codeunit 50040 "Asset Demo Data"
         SetExpectedReturn(FindAssetNo('DEMO-SN-001'), Today() - 5);
         AssetAssignmentManagement.AssignAsset(Line, FindAssetNo('DEMO-SN-002'));
         SetExpectedReturn(FindAssetNo('DEMO-SN-002'), Today() + 3);
+
+        AddAccessory(FindAssignmentNo(FindAssetNo('DEMO-SN-001')), 'Charger', 1);
+        AddAccessory(FindAssignmentNo(FindAssetNo('DEMO-SN-001')), 'Laptop bag', 1);
+        AcknowledgeAssignment(FindAssignmentNo(FindAssetNo('DEMO-SN-002')));
     end;
 
     local procedure InsertCategory(CategoryCode: Code[20]; CategoryDescription: Text[100])
@@ -148,10 +156,12 @@ codeunit 50040 "Asset Demo Data"
         Line.Validate("Asset Sub Category Code", SubCategoryCode);
         Line.Description := LineDescription;
         Line.Validate(Quantity, Qty);
-        if ApprovedQty > 0 then
+        if ApprovedQty > 0 then begin
             Line.Validate("Approved Quantity", ApprovedQty);
+        end;
         Line.Modify(true);
     end;
+
 
     local procedure FindAssetNo(SerialNo: Text[50]): Code[20]
     var
@@ -190,5 +200,51 @@ codeunit 50040 "Asset Demo Data"
         Employee.Validate("Last Name", 'Employee ' + Format(Index));
         Employee.Insert(true);
         exit(Employee."No.");
+    end;
+
+    local procedure MarkTrackingOnly(SerialNo: Text[50])
+    var
+        FixedAsset: Record "Fixed Asset";
+    begin
+        FixedAsset.SetRange("Serial No.", SerialNo);
+        if FixedAsset.FindFirst() then begin
+            FixedAsset."Tracking Only" := true;
+            FixedAsset.Modify(true);
+        end;
+    end;
+
+    local procedure FindAssignmentNo(AssetNo: Code[20]): Code[20]
+    var
+        AssetAssignment: Record "Asset Assignment";
+    begin
+        AssetAssignment.SetRange("Asset No.", AssetNo);
+        AssetAssignment.SetRange(Active, true);
+        AssetAssignment.FindFirst();
+        exit(AssetAssignment."No.");
+    end;
+
+    local procedure AddAccessory(AssignmentNo: Code[20]; AccessoryDescription: Text[100]; Qty: Integer)
+    var
+        Accessory: Record "Asset Assignment Accessory";
+    begin
+        Accessory.Init();
+        Accessory."Assignment No." := AssignmentNo;
+        Accessory."Line No." := 10000;
+        Accessory.SetRange("Assignment No.", AssignmentNo);
+        if Accessory.FindLast() then
+            Accessory."Line No." := Accessory."Line No." + 10000;
+        Accessory.SetRange("Assignment No.");
+        Accessory.Description := AccessoryDescription;
+        Accessory.Quantity := Qty;
+        Accessory.Insert(true);
+    end;
+
+    local procedure AcknowledgeAssignment(AssignmentNo: Code[20])
+    var
+        AssetAssignment: Record "Asset Assignment";
+        AssetAssignmentManagement: Codeunit "Asset Assignment Management";
+    begin
+        AssetAssignment.Get(AssignmentNo);
+        AssetAssignmentManagement.AcknowledgeHandover(AssetAssignment);
     end;
 }
