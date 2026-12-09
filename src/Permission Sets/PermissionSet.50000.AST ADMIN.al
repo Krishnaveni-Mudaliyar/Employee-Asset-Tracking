@@ -22,6 +22,10 @@ permissionset 50000 "AST-ADMIN"
         tabledata "Asset Cue" = RIMD,
         tabledata "Asset Clearance Header" = R,
         tabledata "Asset Assignment Accessory" = RIMD,
+        tabledata "Change Log Setup" = RIMD,
+        tabledata "Change Log Setup (Table)" = RIMD,
+        tabledata "Change Log Setup (Field)" = RIMD,
+        tabledata "Change Log Entry" = R,
 
         // Codeunits — execute
         codeunit "Asset Setup Management" = X,

@@ -70,6 +70,45 @@ page 50000 "Asset Setup"
                     ToolTip = 'Specifies the user who receives warranty expiry notifications.';
                 }
             }
+            group(StocktakeSetup)
+            {
+                Caption = 'Stocktake';
+
+                field("Stocktake Nos."; Rec."Stocktake Nos.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the number series used for asset stocktakes.';
+                }
+            }
+        }
+    }
+    actions
+    {
+        area(Processing)
+        {
+            action(EnableChangeLog)
+            {
+                ApplicationArea = All;
+                Caption = 'Enable Change Log';
+                Image = Setup;
+                ToolTip = 'Activate the change log and logs inserts, changes and deletes on the asset tracking tables.';
+
+                trigger OnAction()
+                var
+                    AssetChangeLogManagement: Codeunit "Asset Change Log Management";
+                begin
+                    AssetChangeLogManagement.EnableChangeLog();
+                    Message('Change Log enables for asset tracking tables.');
+                end;
+            }
+            action(ChangeLogEntries)
+            {
+                ApplicationArea = All;
+                Caption = 'Change Log Entries';
+                Image = ChangeLog;
+                RunObject = page "Change Log Entries";
+                ToolTip = 'Opens the change log entries';
+            }
         }
     }
 }
