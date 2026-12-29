@@ -1,0 +1,37 @@
+page 50062 "Assign Asset Dialog"
+{
+    PageType = StandardDialog;
+    Caption = 'Assign Asset';
+    SourceTable = "Fixed Asset";
+    SourceTableTemporary = true;
+
+    layout
+    {
+        area(Content)
+        {
+            field("No."; Rec."No.")
+            {
+                ApplicationArea = All;
+                Caption = 'Asset No.';
+                ToolTip = 'Specifies the available asset to assign.';
+                TableRelation = "Fixed Asset"."No." where("Asset Status" = const(Available), "Blocked" = const(false));
+
+                trigger OnValidate()
+                var
+                    Asset: Record "Fixed Asset";
+                begin
+                    if Rec."No." = '' then
+                        exit;
+
+                    if not Asset.Get(Rec."No.") then
+                        Error('Asset %1 does not exist.', Rec."No.");
+                end;
+            }
+        }
+    }
+
+    procedure GetAssetNo(): Code[20]
+    begin
+        exit(Rec."No.");
+    end;
+}

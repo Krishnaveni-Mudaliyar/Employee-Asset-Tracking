@@ -1,0 +1,233 @@
+Employee-Asset-Tracking - Object IDs
+ID Range: 50051 to 50150
+
+| Object Type     | ID    | Object Name                    |
+|-----------------|-------|--------------------------------|
+|                   // Tables                              |
+|                 |       |                                |
+| Table           | 50051 | Asset Setup                    |
+| Table           | 50052 | Asset Category                 |
+| Table           | 50053 | Asset Sub Category             |
+| Table           | 50054 | Asset Brand                    |
+| Table           | 50055 | Asset Request Header           |
+| Table           | 50056 | Asset Request Line             |
+| Table           | 50057 | Asset Assignment               |
+| Table           | 50058 | Asset Return                   |
+| Table           | 50059 | Asset Transfer                 |
+| Table           | 50060 | Asset Maintenance              |
+| Table           | 50061 | Asset Disposal                 |
+| Table           | 50062 | Asset Cue                      |
+| Table           | 50063 | Asset Notification             |
+| Table           | 50064 | Asset Stocktake Header         |
+| Table           | 50065 | Asset Stocktake Line           |
+| Table           | 50066 | Asset Clearance Header         |
+| Table           | 50067 | Asset Clearance Line           |
+| Table           | 50068 | Asset Assignment Accessory     |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                   // Table Extension                     |
+|                 |       |                                |
+| Table Extension | 50051 | Fixed Asset Ext                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                   // Pages                               |
+|                 |       |                                |
+| Page            | 50051 | Asset Setup                    |
+| Page            | 50052 | Asset Category Card            |
+| Page            | 50053 | Asset Sub Category Card        |
+| Page            | 50054 | Asset Brand Card               |
+| Page            | 50055 | Asset Category List            |
+| Page            | 50056 | Asset Sub Category List        |
+| Page            | 50057 | Asset Brand List               |
+| Page            | 50058 | Asset Request Card             |
+| Page            | 50059 | Asset Request Subpage          |
+| Page            | 50060 | Asset Request List             |
+| Page            | 50061 | Asset Assignment List          |
+| Page            | 50062 | Assign Asset Dialog            |
+| Page            | 50063 | Asset Return List              |
+| Page            | 50064 | Asset Transfer List            |
+| Page            | 50065 | Asset Maintenance List         |
+| Page            | 50066 | Asset Disposal List            |
+| Page            | 50067 | Asset Assignment Hist. FactBox |
+| Page            | 50068 | Asset Maintenance Hist. FctBox |
+| Page            | 50069 | Return Asset Dialog            |
+| Page            | 50070 | Transfer Asset Dialog          |
+| Page            | 50071 | Send To Maintenance Dialog     |
+| Page            | 50072 | Complete Maintenance Dialog    |
+| Page            | 50073 | Dispose Asset Dialog           |
+| Page            | 50074 | Employee Active Asset Assign   |
+| Page            | 50075 | Asset Role Center              |
+| Page            | 50076 | Asset Activities               |
+| Page            | 50077 | Asset Notifications            |
+| Page            | 50078 | Asset Headline                 |
+| Page            | 50079 | Asset Stocktake List           |
+| Page            | 50080 | Asset Stocktake Card           |
+| Page            | 50081 | Asset Stocktake Subpage        |
+| Page            | 50082 | Asset API                      |
+| Page            | 50083 | Asset Assignment API           |
+| Page            | 50084 | Asset Request API              |
+| Page            | 50085 | Asset Maintenance API          |
+| Page            | 50086 | Asset Status Chart             |
+| Page            | 50087 | Asset Category Chart           |
+| Page            | 50088 | Asset Clearance Subpage        |
+| Page            | 50089 | Asset Clearance Card           |
+| Page            | 50090 | Asset Clearance List           |
+| Page            | 50091 | Extend Assignment Dialog       |
+| Page            | 50092 | Replace Asset Dialog           |
+| Page            | 50093 | Asset Accessories Subpage      |
+| Page            | 50094 | Asset Assignment Card          |
+| Page            | 50095 | Asset Assignment Chart         |
+| Page            | 50096 | Asset Setup Wizard             |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                   // Page Extension                      |
+|                 |       |                                |
+| Page Extension  | 50051 | Fixed Asset Card Ext           |
+| Page Extension  | 50052 | Fixed Asset List Ext           |
+| Page Extension  | 50053 | Employee Card Ext.             |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                   // Enum                                |
+|                 |       |                                |
+| Enum            | 50051 | Asset Status                   |
+| Enum            | 50052 | Asset Condition                |
+| Enum            | 50053 | Asset Request Status           |
+| Enum            | 50054 | Asset Stocktake Result         |
+| Enum            | 50055 | Asset Clearance Status         |
+| Enum            | 50056 | Asset Clearance Action         |
+| Enum            | 50057 | Asset Assignment Type          |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                   // Codeunit                            |
+|                 |       |                                |
+| Codeunit        | 50051 | Asset Setup Management         |
+| Codeunit        | 50052 | Asset Request Management       |
+| Codeunit        | 50053 | Asset Assignment Management    |
+| Codeunit        | 50054 | Asset Return Management        |
+| Codeunit        | 50055 | Asset Transfer Management      |
+| Codeunit        | 50056 | Asset Maintenance Management   |
+| Codeunit        | 50057 | Asset Disposal Management      |
+| Codeunit        | 50058 | Asset Request Workflow Respons |
+| Codeunit        | 50059 | Asset Request Approval Mgmt.   |
+| Codeunit        | 50060 | Asset Request Workflow Events  |
+| Codeunit        | 50061 | Asset Request Approval Events  |
+| Codeunit        | 50062 | Asset Notification Management  |
+| Codeunit        | 50063 | Asset Alert Job                |
+| Codeunit        | 50064 | Asset Employee Events          |
+| Codeunit        | 50065 | Asset Bulk Management          |
+| Codeunit        | 50066 | Asset Excel Import             |
+| Codeunit        | 50067 | Asset Stocktake Management     |
+| Codeunit        | 50068 | Asset Change Log Management    |
+| Codeunit        | 50069 | Asset Install                  |
+| Codeunit        | 50070 | Asset Upgrade                  |
+| Codeunit        | 50071 | Asset Clearance Management     |
+| Codeunit        | 50072 | Asset Events                   |
+| Codeunit        | 50073 | Asset Guided Experience        |
+| Codeunit        | 50098 | Asset Demo Data                |
+| Codeunit        | 50099 | Asset Tracking Mgt. Tests      |
+| Codeunit        | 50100 | Asset Events Test Subscriber   |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                   // Report                              |
+|                 |       |                                |
+| Report          | 50051 | Asset Register                 |
+| Report          | 50052 | Pending Asset Requests         |
+| Report          | 50053 | Asset Assignments              |
+| Report          | 50054 | Overdue Assets                 |
+| Report          | 50055 | Employee Assets                |
+| Report          | 50056 | Asset Return                   |
+| Report          | 50057 | Warranty Expiry                |
+| Report          | 50058 | Maintenance Cost               |
+| Report          | 50059 | Asset Handover                 |
+| Report          | 50060 | Asset History                  |
+| Report          | 50061 | Asset Assignment History       |
+| Report          | 50062 | Disposal Register              |
+| Report          | 50063 | Stocktake Variance             |
+| Report          | 50064 | Asset Label                    |
+| Report          | 50065 | Asset Utilisation              |
+| Report          | 50066 | Asset No Dues Certificate      |
+| Report          | 50067 | Assets by Category and Status  |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                   // Permission Set                      |
+|                 |       |                                |
+| Permission Set  | 50051 | AST-ADMIN                      |
+| Permission Set  | 50052 | AST-USER                       |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
+|                 |       |                                |
