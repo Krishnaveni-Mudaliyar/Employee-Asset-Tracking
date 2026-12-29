@@ -38,4 +38,12 @@ enum 50051 "Asset Status"
     {
         Caption = 'Lost';
     }
+    value(9; Misplaced)
+    {
+        Caption = 'Misplaced';
+    }
+    value(10; Broken)
+    {
+        Caption = 'Broken';
+    }
 }

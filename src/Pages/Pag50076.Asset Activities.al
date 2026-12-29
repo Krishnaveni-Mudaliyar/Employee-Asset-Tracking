@@ -69,6 +69,35 @@ page 50076 "Asset Activities"
                     ToolTip = 'Specifies the number of assets reported lost.';
                 }
             }
+            cuegroup(AssetCondition)
+            {
+                Caption = 'Totals and Exceptions';
+
+                field("Total Assets"; Rec."Total Assets")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageId = "Fixed Asset List";
+                    ToolTip = 'Specifies the number of total assets.';
+                }
+                field("Damaged Assets"; Rec."Damaged Assets")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageId = "Fixed Asset List";
+                    ToolTip = 'Specifies the number of damaged assets.';
+                }
+                field("Misplaced Assets"; Rec."Misplaced Assets")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageId = "Fixed Asset List";
+                    ToolTip = 'Specifies the number of misplaced assets.';
+                }
+                field("Broken Assets"; Rec."Broken Assets")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageId = "Fixed Asset List";
+                    ToolTip = 'Specifies the number of broken assets.';
+                }
+            }
             cuegroup(ReturnsAndWarranty)
             {
                 Caption = 'Returns and Warranty';

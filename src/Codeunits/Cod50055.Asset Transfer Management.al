@@ -16,10 +16,15 @@
 
         Asset.Get(AssetNo);
 
+        if Asset."Asset Status" = Asset."Asset Status"::"Under Maintenance" then
+            Error('Asset %1 is under maintenance and cannot be transferred.', AssetNo);
+
         if Asset."Asset Status" <> Asset."Asset Status"::Assigned then
             Error('Asset %1 is not currently Assigned and cannot be transferred.', AssetNo);
 
         Employee.Get(ToEmployeeNo);
+        if Employee.Status <> Employee.Status::Active then
+            Error('Employee %1 is not active and cannot receive assets.', ToEmployeeNo);
 
         OldAssignment.SetRange("Asset No.", AssetNo);
         OldAssignment.SetRange(Active, true);
@@ -47,6 +52,8 @@
         NewAssignment."Asset No." := AssetNo;
         NewAssignment."Employee No." := ToEmployeeNo;
         NewAssignment.Insert(true);
+        NewAssignment."Expected Return Date" := OldAssignment."Expected Return Date";
+        NewAssignment.Modify(true);
 
         if ToLocationCode <> '' then
             Asset."FA Location Code" := ToLocationCode;

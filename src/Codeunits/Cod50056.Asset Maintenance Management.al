@@ -11,7 +11,7 @@
         if Asset."Blocked" then
             Error('Asset %1 is blocked.', AssetNo);
 
-        if Asset."Asset Status" <> Asset."Asset Status"::Available then
+        if not (Asset."Asset Status" in [Asset."Asset Status"::Available, Asset."Asset Status"::Broken]) then
             Error('Asset %1 must be Available before it can be sent to maintenance (current status: %2). Return or transfer it first if it is assigned.',
                 AssetNo, Asset."Asset Status");
 

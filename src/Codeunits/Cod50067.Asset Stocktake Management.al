@@ -13,8 +13,10 @@ codeunit 50067 "Asset Stocktake Management"
             Error('Specify a location or an employee for the stocktake.');
 
         AssetStocktakeLine.SetRange("Document No.", AssetStocktakeHeader."No.");
+
         if not AssetStocktakeLine.IsEmpty() then
             Error('Assets are already loaded. Delete the lines first to load again.');
+
         if AssetStocktakeHeader."Employee No." <> '' then begin
             AssetAssignment.SetRange("Employee No.",
             AssetStocktakeHeader."Employee No.");
@@ -56,6 +58,7 @@ codeunit 50067 "Asset Stocktake Management"
         AssetStocktakeLine.SetRange("Document No.", AssetStocktakeHeader."No.");
         if AssetStocktakeLine.IsEmpty() then
             Error('There are no lines to complete. Load assets first.');
+
         if AssetStocktakeLine.FindSet(true) then
             repeat
                 if not AssetStocktakeLine.Counted then begin

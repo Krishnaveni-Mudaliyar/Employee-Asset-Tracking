@@ -17,7 +17,7 @@
         if (Condition = Condition::Lost) and (Remarks = '') then
             Error('Enter a remark explaining how asset %1 was lost.', AssetNo);
 
-        if Asset."Asset Status" <> Asset."Asset Status"::Assigned then
+        if not (Asset."Asset Status" in [Asset."Asset Status"::Assigned, Asset."Asset Status"::Misplaced, Asset."Asset Status"::Broken]) then
             Error('Asset %1 is not currently Assigned and cannot be returned.', AssetNo);
 
         AssetAssignment.SetRange("Asset No.", AssetNo);
@@ -76,5 +76,33 @@
             AssetRequestHeader."Requested By",
             NotificationText,
             AssetRequestHeader."No.");
+    end;
+
+    procedure SetExceptionStatus(AssetNo: Code[20]; NewStatus: Enum "Asset Status")
+    var
+        Asset: Record "Fixed Asset";
+    begin
+        Asset.Get(AssetNo);
+        if not (Asset."Asset Status" in [Asset."Asset Status"::Available, Asset."Asset Status"::Assigned]) then
+            Error('Asset %1 must be Available or Assigned to be marked %2.', AssetNo, NewStatus);
+        Asset."Asset Status" := NewStatus;
+        Asset.Modify(true);
+    end;
+
+    procedure ClearExceptionStatus(AssetNo: Code[20])
+    var
+        Asset: Record "Fixed Asset";
+        AssetAssignment: Record "Asset Assignment";
+    begin
+        Asset.Get(AssetNo);
+        if not (Asset."Asset Status" in [Asset."Asset Status"::Misplaced, Asset."Asset Status"::Broken]) then
+            Error('Asset %1 is not marked Misplaced or Broken.', AssetNo);
+        AssetAssignment.SetRange("Asset No.", AssetNo);
+        AssetAssignment.SetRange(Active, true);
+        if AssetAssignment.IsEmpty() then
+            Asset."Asset Status" := Asset."Asset Status"::Available
+        else
+            Asset."Asset Status" := Asset."Asset Status"::Assigned;
+        Asset.Modify(true);
     end;
 }

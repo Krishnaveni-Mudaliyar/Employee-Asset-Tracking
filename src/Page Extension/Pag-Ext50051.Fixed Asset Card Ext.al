@@ -90,6 +90,48 @@ pageextension 50051 "Fixed Asset Card Ext" extends "Fixed Asset Card"
     {
         addlast(Processing)
         {
+            action(MarkMisplaced)
+            {
+                ApplicationArea = All;
+                Caption = 'Mark as Misplaced';
+                ToolTip = 'Mark as Misplaced.';
+
+                trigger OnAction()
+                var
+                    ReturnMgt: Codeunit "Asset Return Management";
+                begin
+                    ReturnMgt.SetExceptionStatus(Rec."No.", Enum::"Asset Status"::Misplaced);
+                    CurrPage.Update(false);
+                end;
+            }
+            action(MarkBroken)
+            {
+                ApplicationArea = All;
+                Caption = 'Mark as Broken';
+                ToolTip = 'Mark as Broken.';
+
+                trigger OnAction()
+                var
+                    ReturnMgt: Codeunit "Asset Return Management";
+                begin
+                    ReturnMgt.SetExceptionStatus(Rec."No.", Enum::"Asset Status"::Broken);
+                    CurrPage.Update(false);
+                end;
+            }
+            action(MarkFound)
+            {
+                ApplicationArea = All;
+                Caption = 'Mark as Found or Repaired';
+                ToolTip = 'Mark as Found or Repaired.';
+
+                trigger OnAction()
+                var
+                    ReturnMgt: Codeunit "Asset Return Management";
+                begin
+                    ReturnMgt.ClearExceptionStatus(Rec."No.");
+                    CurrPage.Update(false);
+                end;
+            }
             action(ReturnAsset)
             {
                 ApplicationArea = All;

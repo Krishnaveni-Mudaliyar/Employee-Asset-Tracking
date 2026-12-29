@@ -116,6 +116,34 @@ table 50062 "Asset Cue"
             CalcFormula = count("Fixed Asset" where("Asset Status" = const(Lost)));
             Editable = false;
         }
+        field(25; "Total Assets"; Integer)
+        {
+            Caption = 'Total Assets';
+            FieldClass = FlowField;
+            CalcFormula = count("Fixed Asset" where("Asset Status" = filter(<> Disposed)));
+            Editable = false;
+        }
+        field(26; "Damaged Assets"; Integer)
+        {
+            Caption = 'Damaged Assets';
+            FieldClass = FlowField;
+            CalcFormula = count("Fixed Asset" where("Asset Condition" = const(Damaged), "Asset Status" = filter(<> Disposed)));
+            Editable = false;
+        }
+        field(27; "Misplaced Assets"; Integer)
+        {
+            Caption = 'Misplaced Assets';
+            FieldClass = FlowField;
+            CalcFormula = count("Fixed Asset" where("Asset Status" = const(Misplaced)));
+            Editable = false;
+        }
+        field(28; "Broken Assets"; Integer)
+        {
+            Caption = 'Broken Assets';
+            FieldClass = FlowField;
+            CalcFormula = count("Fixed Asset" where("Asset Status" = const(Broken)));
+            Editable = false;
+        }
         field(30; "Overdue Date Filter"; Date)
         {
             Caption = 'Overdue Date Filter';
