@@ -8,6 +8,14 @@ pageextension 50051 "Fixed Asset Card Ext" extends "Fixed Asset Card"
             {
                 Caption = 'Asset Tracking';
 
+                field(AssetAge; Rec.GetAssetAge())
+                {
+                    ApplicationArea = All;
+                    Caption = 'Asset Age';
+                    Editable = false;
+                    ToolTip = 'Specifies the time since the purchase date.';
+                }
+
                 field("Asset Category Code"; Rec."Asset Category Code")
                 {
                     ApplicationArea = All;

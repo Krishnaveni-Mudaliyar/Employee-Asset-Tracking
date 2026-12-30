@@ -2,7 +2,7 @@ tableextension 50051 "Fixed Asset Ext" extends "Fixed Asset"
 {
     fields
     {
-        field(50201; "Asset Category Code"; Code[20])
+        field(50051; "Asset Category Code"; Code[20])
         {
             Caption = 'Asset Category Code';
             DataClassification = CustomerContent;
@@ -23,7 +23,7 @@ tableextension 50051 "Fixed Asset Ext" extends "Fixed Asset"
                         "Asset Category Code");
             end;
         }
-        field(50202; "Asset Sub Category Code"; Code[20])
+        field(50052; "Asset Sub Category Code"; Code[20])
         {
             Caption = 'Asset Sub Category Code';
             DataClassification = CustomerContent;
@@ -61,7 +61,7 @@ tableextension 50051 "Fixed Asset Ext" extends "Fixed Asset"
                 end;
             end;
         }
-        field(50203; "Brand Code"; Code[20])
+        field(50053; "Brand Code"; Code[20])
         {
             Caption = 'Brand Code';
             DataClassification = CustomerContent;
@@ -82,12 +82,12 @@ tableextension 50051 "Fixed Asset Ext" extends "Fixed Asset"
                         "Brand Code");
             end;
         }
-        field(50204; "Model No."; Code[50])
+        field(50054; "Model No."; Code[50])
         {
             Caption = 'Model No.';
             DataClassification = CustomerContent;
         }
-        field(50205; "Asset Tag No."; Code[50])
+        field(50055; "Asset Tag No."; Code[50])
         {
             Caption = 'Asset Tag No.';
 
@@ -108,38 +108,38 @@ tableextension 50051 "Fixed Asset Ext" extends "Fixed Asset"
                         FixedAsset."No.");
             end;
         }
-        field(50206; "Purchase Date"; Date)
+        field(50056; "Purchase Date"; Date)
         {
             Caption = 'Purchase Date';
             DataClassification = CustomerContent;
         }
-        field(50207; "Purchase Cost"; Decimal)
+        field(50057; "Purchase Cost"; Decimal)
         {
             Caption = 'Purchase Cost';
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
         }
-        field(50208; "Asset Status"; Enum "Asset Status")
+        field(50058; "Asset Status"; Enum "Asset Status")
         {
             Caption = 'Asset Status';
             DataClassification = CustomerContent;
         }
-        field(50209; "Asset Condition"; Enum "Asset Condition")
+        field(50059; "Asset Condition"; Enum "Asset Condition")
         {
             Caption = 'Asset Condition';
             DataClassification = CustomerContent;
         }
-        field(50210; "Warranty Start Date"; Date)
+        field(50060; "Warranty Start Date"; Date)
         {
             Caption = 'Warranty Start Date';
             DataClassification = CustomerContent;
         }
-        field(50211; "Warranty End Date"; Date)
+        field(50061; "Warranty End Date"; Date)
         {
             Caption = 'Warranty End Date';
             DataClassification = CustomerContent;
         }
-        field(50212; "Tracking Only"; Boolean)
+        field(50062; "Tracking Only"; Boolean)
         {
             Caption = 'Tracking Only';
             DataClassification = CustomerContent;
@@ -168,4 +168,16 @@ tableextension 50051 "Fixed Asset Ext" extends "Fixed Asset"
         key(AssetStatus; "Asset Status") { }
         key(AssetTagNo; "Asset Tag No.") { }
     }
+
+    procedure GetAssetAge(): Text
+    var
+        Months: Integer;
+    begin
+        if ("Purchase Date" = 0D) or ("Purchase Date" > Today()) then
+            exit('');
+        Months := (Date2DMY(Today(), 3) - Date2DMY("Purchase Date", 3)) * 12 + Date2DMY(Today(), 2) - Date2DMY("Purchase Date", 2);
+        if Date2DMY(Today(), 1) < Date2DMY("Purchase Date", 1) then
+            Months -= 1;
+        exit(StrSubstNo('%1 y %2 m', Months div 12, Months mod 12));
+    end;
 }

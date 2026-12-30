@@ -83,6 +83,10 @@ table 50066 "Asset Clearance Header"
             CalcFormula = count("Asset Clearance Line" where("Clearance No." = field("No."), Action = const(Pending)));
             Editable = false;
         }
+        field(12; "Exit Type"; Enum "Asset Exit Type")
+        {
+            Caption = 'Exit Type';
+        }
     }
     keys
     {

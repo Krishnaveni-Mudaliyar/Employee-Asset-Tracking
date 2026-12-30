@@ -30,6 +30,11 @@ page 50089 "Asset Clearance Card"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the name of the employee.', Comment = '%';
                 }
+                field("Exit Type"; Rec."Exit Type")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies why the employee is leaving.';
+                }
                 field("Last Working Date"; Rec."Last Working Date")
                 {
                     ApplicationArea = All;

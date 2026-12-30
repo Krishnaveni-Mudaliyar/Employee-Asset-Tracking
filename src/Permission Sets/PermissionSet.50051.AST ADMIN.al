@@ -80,6 +80,7 @@ permissionset 50051 "AST-ADMIN"
 
         // Reports
         report "Asset Register" = X,
+        report "Asset Age and Holder" = X,
         report "Pending Asset Requests" = X,
         report "Asset Assignments" = X,
         report "Overdue Assets" = X,
