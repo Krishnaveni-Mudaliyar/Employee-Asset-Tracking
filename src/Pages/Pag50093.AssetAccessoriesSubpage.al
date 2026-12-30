@@ -30,6 +30,16 @@ page 50093 "Asset Accessories Subpage"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the date the accessory was given back.';
                 }
+                field("Waived"; Rec."Waived")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the waived.';
+                }
+                field("Waiver Reason"; Rec."Waiver Reason")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the waiver reason.';
+                }
                 field(Remarks; Rec.Remarks)
                 {
                     ApplicationArea = All;

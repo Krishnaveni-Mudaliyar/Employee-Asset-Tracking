@@ -53,6 +53,20 @@
         Asset.Modify(true);
         AssetEvents.OnAfterReturnAsset(AssetReturn, Asset);
         NotifyRequesterOfReturn(AssetAssignment, AssetNo, Condition);
+        WarnMissingAccessories(AssetAssignment."No.");
+    end;
+
+    local procedure WarnMissingAccessories(AssignmentNo: Code[20])
+    var
+        Accessory: Record "Asset Assignment Accessory";
+    begin
+        if not GuiAllowed() then
+            exit;
+        Accessory.SetRange("Assignment No.", AssignmentNo);
+        Accessory.SetRange(Returned, false);
+        Accessory.SetRange(Waived, false);
+        if not Accessory.IsEmpty() then
+            Message('%1 accessory line(s) are still outstanding. See Missing Accessories.', Accessory.Count());
     end;
 
     local procedure NotifyRequesterOfReturn(AssetAssignment: Record "Asset Assignment"; AssetNo: Code[20]; Condition: Enum "Asset Condition")

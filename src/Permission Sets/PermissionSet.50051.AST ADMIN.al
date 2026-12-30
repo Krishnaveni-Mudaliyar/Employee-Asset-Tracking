@@ -82,6 +82,7 @@ permissionset 50051 "AST-ADMIN"
         page "Asset Setup Wizard" = X,
         page "Asset Incident List" = X,
         page "Asset Incident Card" = X,
+        page "Missing Accessories" = X,
 
         // Reports
         report "Asset Register" = X,

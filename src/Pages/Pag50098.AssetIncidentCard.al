@@ -36,7 +36,7 @@ page 50098 "Asset Incident Card"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the description.';
                 }
-                field("Employee No."; Rec."Employee No.")
+                field("Employee No"; Rec."Employee No")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the employee no..';

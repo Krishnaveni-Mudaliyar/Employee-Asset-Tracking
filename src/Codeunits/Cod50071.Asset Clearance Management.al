@@ -71,6 +71,31 @@ codeunit 50071 "Asset Clearance Management"
         AssetEvents.OnAfterClearanceCompleted(ClearanceHeader);
     end;
 
+    local procedure CheckAccessories(ClearanceHeader: Record "Asset Clearance Header")
+    var
+        Assignment: Record "Asset Assignment";
+        Accessory: Record "Asset Assignment Accessory";
+        ClearanceLine: Record "Asset Clearance Line";
+    begin
+        Assignment.SetRange("Employee No.", ClearanceHeader."Employee No.");
+        if not Assignment.FindSet() then
+            exit;
+        repeat
+            ClearanceLine.SetRange("Clearance No.", ClearanceHeader."No.");
+            ClearanceLine.SetRange("Assignment No.", Assignment."No.");
+            ClearanceLine.SetRange(Action, ClearanceLine.Action::Transfer);
+            if ClearanceLine.IsEmpty() then begin
+                Accessory.SetRange("Assignment No.", Assignment."No.");
+                Accessory.SetRange(Returned, false);
+                if Accessory.FindSet() then
+                    repeat
+                        if not (Accessory.Waived and (Accessory."Waiver Reason" <> '')) then
+                            Error('Accessory %1 on assignment %2 is outstanding. Mark it Returned, or Waived with a reason.', Accessory.Description, Assignment."No.");
+                    until Accessory.Next() = 0;
+            end;
+        until Assignment.Next() = 0;
+    end;
+
     procedure CancelClearance(var ClearanceHeader: Record "Asset Clearance Header")
     begin
         ClearanceHeader.TestField(Status, ClearanceHeader.Status::Open);

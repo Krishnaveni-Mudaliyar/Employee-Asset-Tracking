@@ -31,7 +31,7 @@ codeunit 50074 "Asset Incident Management"
         Assignment.SetRange("Asset No.", Incident."Asset No.");
         Assignment.SetRange(Active, true);
         if Assignment.FindLast() then
-            Incident."Employee No." := Assignment."Employee No.";
+            Incident."Employee No" := Assignment."Employee No.";
 
         if Incident."Incident Type" = Incident."Incident Type"::Damage then begin
             ReturnMgt.SetExceptionStatus(Incident."Asset No.", Enum::"Asset Status"::Broken);

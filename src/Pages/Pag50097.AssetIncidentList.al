@@ -34,7 +34,7 @@ page 50097 "Asset Incident List"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the incident date.';
                 }
-                field("Employee No."; Rec."Employee No.")
+                field("Employee No"; Rec."Employee No")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the employee no..';

@@ -54,11 +54,30 @@
         NewAssignment.Insert(true);
         NewAssignment."Expected Return Date" := OldAssignment."Expected Return Date";
         NewAssignment.Modify(true);
+        MoveAccessories(OldAssignment."No.", NewAssignment."No.");
 
         if ToLocationCode <> '' then
             Asset."FA Location Code" := ToLocationCode;
         Asset."Responsible Employee" := ToEmployeeNo;
         Asset.Modify(true);
         AssetEvents.OnAfterTransferAsset(AssetTransfer, Asset);
+    end;
+
+
+    local procedure MoveAccessories(FromNo: Code[20]; ToNo: Code[20])
+    var
+        Accessory: Record "Asset Assignment Accessory";
+        NewAccessory: Record "Asset Assignment Accessory";
+    begin
+        Accessory.SetRange("Assignment No.", FromNo);
+        Accessory.SetRange(Returned, false);
+        Accessory.SetRange(Waived, false);
+        if Accessory.FindSet() then
+            repeat
+                NewAccessory := Accessory;
+                NewAccessory."Assignment No." := ToNo;
+                NewAccessory.Insert(true);
+                Accessory.Delete(true);
+            until Accessory.Next() = 0;
     end;
 }
