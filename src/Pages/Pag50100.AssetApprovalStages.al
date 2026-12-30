@@ -32,6 +32,16 @@ page 50100 "Asset Approval Stages"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Description field.', Comment = '%';
                 }
+                field("Escalate After Days"; Rec."Escalate After Days")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the escalate after days.';
+                }
+                field("Escalate To"; Rec."Escalate To")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the escalate to.';
+                }
             }
         }
     }

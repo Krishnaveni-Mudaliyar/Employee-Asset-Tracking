@@ -44,6 +44,24 @@ page 50101 "Asset Approval Entries"
                     Editable = false;
                     ToolTip = 'Specifies the actioned date-time.';
                 }
+                field("Due Date"; Rec."Due Date")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                    ToolTip = 'Specifies the due date.';
+                }
+                field("Actioned By"; Rec."Actioned By")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                    ToolTip = 'Specifies the actioned by.';
+                }
+                field("Escalated From"; Rec."Escalated From")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                    ToolTip = 'Specifies the escalated from.';
+                }
                 field("Comment"; Rec."Comment")
                 {
                     ApplicationArea = All;

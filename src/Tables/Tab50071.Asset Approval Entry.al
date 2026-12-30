@@ -38,6 +38,40 @@ table 50071 "Asset Approval Entry"
         {
             Caption = 'Comment';
         }
+        field(8; "Actioned By"; Code[50])
+        {
+            Caption = 'Actioned By';
+            TableRelation = User."User Name";
+            ValidateTableRelation = false;
+            DataClassification = EndUserIdentifiableInformation;
+            Editable = false;
+        }
+        field(9; "Due Date"; Date)
+        {
+            Caption = 'Due Date';
+            Editable = false;
+        }
+        field(10; "Escalate After Days"; Integer)
+        {
+            Caption = 'Escalate After Days';
+            Editable = false;
+        }
+        field(11; "Escalate To"; Code[50])
+        {
+            Caption = 'Escalate To';
+            TableRelation = User."User Name";
+            ValidateTableRelation = false;
+            DataClassification = EndUserIdentifiableInformation;
+            Editable = false;
+        }
+        field(12; "Escalated From"; Code[50])
+        {
+            Caption = 'Escalated From';
+            TableRelation = User."User Name";
+            ValidateTableRelation = false;
+            DataClassification = EndUserIdentifiableInformation;
+            Editable = false;
+        }
     }
     keys
     {

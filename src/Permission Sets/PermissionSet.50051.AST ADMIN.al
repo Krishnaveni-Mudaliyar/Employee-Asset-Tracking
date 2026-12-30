@@ -32,6 +32,8 @@ permissionset 50051 "AST-ADMIN"
         tabledata "Asset Approval Stage" = RIMD,
         table "Asset Approval Entry" = X,
         tabledata "Asset Approval Entry" = RIM,
+        table "Asset Approval Delegation" = X,
+        tabledata "Asset Approval Delegation" = RIMD,
 
         // Codeunits — execute
         codeunit "Asset Setup Management" = X,
@@ -51,6 +53,8 @@ permissionset 50051 "AST-ADMIN"
         codeunit "Asset Guided Experience" = X,
         codeunit "Asset Incident Management" = X,
         codeunit "Asset Stage Approval" = X,
+        codeunit "Asset Approval Escalation Job" = X,
+
 
         // Pages — execute
         page "Asset Setup" = X,
@@ -90,6 +94,7 @@ permissionset 50051 "AST-ADMIN"
         page "Missing Accessories" = X,
         page "Asset Approval Entries" = X,
         page "Asset Approval Stages" = X,
+        page "Asset Approval Delegations" = X,
 
 
         // Reports

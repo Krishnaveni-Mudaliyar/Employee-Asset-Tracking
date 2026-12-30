@@ -31,8 +31,11 @@ codeunit 50075 "Asset Stage Approval"
             Entry.Init();
             Entry."Entry No." := 0;
             Entry."Document No." := Header."No.";
+            Entry."Stage No." := Stage."Stage No.";
             Entry."Approver ID" := Stage."Approver ID";
             Entry.Status := Entry.Status::Waiting;
+            Entry."Escalate After Days" := Stage."Escalate After Days";
+            Entry."Escalate To" := Stage."Escalate To";
             Entry.Insert(true);
         until Stage.Next() = 0;
 
@@ -80,14 +83,66 @@ codeunit 50075 "Asset Stage Approval"
         Header.Modify(true);
     end;
 
-    local procedure SetDecision(var Entry: record "Asset Approval Entry"; NewStatus: Enum "Asset Stage Status")
+    local procedure SetDecision(var Entry: Record "Asset Approval Entry"; NewStatus: Enum "Asset Stage Status")
     begin
         Entry.TestField(Status, Entry.Status::Open);
-        if Entry."Approver ID" <> UserId() then
-            Error('Only %1 can act on this approval.', Entry."Approver ID");
+        CheckMayAct(Entry);
+        Entry."Actioned By" := CopyStr(UserId(), 1, MaxStrLen(Entry."Actioned By"));
         Entry.Status := NewStatus;
         Entry."Actioned Date-Time" := CurrentDateTime();
         Entry.Modify(true);
+    end;
+
+    local procedure CheckMayAct(Entry: Record "Asset Approval Entry")
+    var
+        Header: Record "Asset Request Header";
+        Delegation: Record "Asset Approval Delegation";
+    begin
+        if Entry."Approver ID" = UserId() then
+            exit;
+        Header.Get(Entry."Document No.");
+        if (Header."Requested By" <> UserId()) and FindDelegation(Entry."Approver ID", Delegation) then
+            if Delegation."Delegate ID" = UserId() then
+                exit;
+        Error('Only %1 or an active delegate can act on this approval.', Entry."Approver ID");
+    end;
+
+    local procedure FindDelegation(ApproverID: Code[50]; var Delegation: Record "Asset Approval Delegation"): Boolean
+    begin
+        Delegation.SetRange("Approver ID", ApproverID);
+        Delegation.SetFilter("From Date", '<=%1', Today());
+        Delegation.SetFilter("To Date", '>=%1', Today());
+        exit(Delegation.FindLast());
+    end;
+
+    local procedure NotifyApprover(Entry: Record "Asset Approval Entry")
+    var
+        Delegation: Record "Asset Approval Delegation";
+    begin
+        Notify(Entry."Approver ID", 'Asset request %1 is waiting for your approval.', Entry."Document No.");
+        if FindDelegation(Entry."Approver ID", Delegation) then
+            Notify(Delegation."Delegate ID", 'Asset request %1 is waiting for your approval as delegate.', Entry."Document No.");
+    end;
+
+    // Moves overdue approvals to the escalation user. It never approves automatically.
+    procedure EscalateOverdue()
+    var
+        Entry: Record "Asset Approval Entry";
+        Header: Record "Asset Request Header";
+    begin
+        Entry.SetRange(Status, Entry.Status::Open);
+        Entry.SetFilter("Due Date", '<>%1&<%2', 0D, Today());
+        if Entry.FindSet(true) then
+            repeat
+                Header.Get(Entry."Document No.");
+                if (Entry."Escalate To" <> '') and (Entry."Escalate To" <> Header."Requested By") then begin
+                    Entry."Escalated From" := Entry."Approver ID";
+                    Entry."Approver ID" := Entry."Escalate To";
+                    Entry."Due Date" := 0D;
+                    Entry.Modify(true);
+                    NotifyApprover(Entry);
+                end;
+            until Entry.Next() = 0;
     end;
 
     local procedure OpenNextStage(var Header: Record "Asset Request Header")
