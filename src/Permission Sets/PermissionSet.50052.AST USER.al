@@ -17,7 +17,6 @@ permissionset 50052 "AST-USER"
         tabledata "Asset Approval Entry" = RIM,
         table "Asset Approval Delegation" = X,
         tabledata "Asset Approval Delegation" = R,
-        table "Asset Approval Stage" = X,
 
         // Own requests — full rights to create/edit/send/cancel their own requests
         tabledata "Asset Request Header" = RIMD,
@@ -33,9 +32,6 @@ permissionset 50052 "AST-USER"
         tabledata "Asset Disposal" = R,
         tabledata "Asset Notification" = RIMD,
         tabledata "Asset Cue" = RIMD,
-        tabledata "Asset Approval Stage" = R,
-        table "Asset Approval Entry" = X,
-        tabledata "Asset Approval Entry" = RIM,
 
         // Codeunits needed to send/cancel their own approval request
         codeunit "Asset Setup Management" = X,
@@ -47,7 +43,6 @@ permissionset 50052 "AST-USER"
         codeunit "Asset Notification Management" = X,
         codeunit "Asset Stage Approval" = X,
         codeunit "Asset Approval Escalation Job" = X,
-        codeunit "Asset Stage Approval" = X,
 
         // Pages
         page "Asset Request Card" = X,
@@ -67,6 +62,5 @@ permissionset 50052 "AST-USER"
         page "Asset Assignment Chart" = X,
         page "Asset Approval Entries" = X,
         page "Asset Approval Delegations" = X,
-        page "Asset Approval Entries" = X,
         page "Asset Role Center" = X;
 }
