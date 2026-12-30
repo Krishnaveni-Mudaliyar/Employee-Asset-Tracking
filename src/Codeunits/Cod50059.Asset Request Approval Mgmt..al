@@ -15,7 +15,13 @@
     var
         ApprovalEntry: Record "Approval Entry";
         RecRef: RecordRef;
+        StageApproval: Codeunit "Asset Stage Approval";
     begin
+        if StageApproval.IsEnabled() then begin
+            StageApproval.Cancel(AssetRequestHeader);
+            exit;
+        end;
+
         if AssetRequestHeader.Status <> AssetRequestHeader.Status::"Pending Approval" then
             Error('Asset request %1 does not have an open approval request to cancel.', AssetRequestHeader."No.");
 

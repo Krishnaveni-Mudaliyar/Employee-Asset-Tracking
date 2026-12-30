@@ -26,6 +26,10 @@ permissionset 50052 "AST-USER"
         tabledata "Asset Disposal" = R,
         tabledata "Asset Notification" = RIMD,
         tabledata "Asset Cue" = RIMD,
+        table "Asset Approval Stage" = X,
+        tabledata "Asset Approval Stage" = R,
+        table "Asset Approval Entry" = X,
+        tabledata "Asset Approval Entry" = RIM,
 
         // Codeunits needed to send/cancel their own approval request
         codeunit "Asset Setup Management" = X,
@@ -35,6 +39,7 @@ permissionset 50052 "AST-USER"
         codeunit "Asset Request Workflow Events" = X,
         codeunit "Asset Request Approval Events" = X,
         codeunit "Asset Notification Management" = X,
+        codeunit "Asset Stage Approval" = X,
 
         // Pages
         page "Asset Request Card" = X,
@@ -52,5 +57,6 @@ permissionset 50052 "AST-USER"
         page "Asset Assignment Card" = X,
         page "Asset Accessories Subpage" = X,
         page "Asset Assignment Chart" = X,
+        page "Asset Approval Entries" = X,
         page "Asset Role Center" = X;
 }

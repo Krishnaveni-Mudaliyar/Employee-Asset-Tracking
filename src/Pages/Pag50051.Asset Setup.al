@@ -59,6 +59,11 @@ page 50051 "Asset Setup"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the number series used for asset clearance documents.';
                 }
+                field("Use Approval Stages"; Rec."Use Approval Stages")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the use approval stages.';
+                }
             }
             group(Alerts)
             {

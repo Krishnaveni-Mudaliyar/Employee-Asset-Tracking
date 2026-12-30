@@ -73,6 +73,10 @@ table 50051 "Asset Setup"
             Caption = 'Incident Nos.';
             TableRelation = "No. Series".Code;
         }
+        field(24; "Use Approval Stages"; Boolean)
+        {
+            Caption = 'Use Approval Stages';
+        }
     }
     keys
     {

@@ -3,6 +3,7 @@
     procedure SendForApproval(var AssetRequestHeader: Record "Asset Request Header")
     var
         AssetNotificationManagement: Codeunit "Asset Notification Management";
+        StageApproval: Codeunit "Asset Stage Approval";
     begin
         AssetRequestHeader.TestField("No.");
         AssetRequestHeader.TestField("Employee No.");
@@ -11,7 +12,10 @@
             Error('Asset request %1 must have open status before it can be sent for approval.',
                 AssetRequestHeader."No.");
 
-        AssetRequestHeader.OnSendAssetRequestForApproval(AssetRequestHeader);
+        if StageApproval.IsEnabled() then
+            StageApproval.Submit(AssetRequestHeader)
+        else
+            AssetRequestHeader.OnSendAssetRequestForApproval(AssetRequestHeader);
 
         AssetNotificationManagement.Notify(
             AssetRequestHeader."Requested By",
