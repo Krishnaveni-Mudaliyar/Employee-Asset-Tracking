@@ -26,6 +26,8 @@ permissionset 50051 "AST-ADMIN"
         tabledata "Change Log Setup (Table)" = RIMD,
         tabledata "Change Log Setup (Field)" = RIMD,
         tabledata "Change Log Entry" = R,
+        table "Asset Incident" = X,
+        tabledata "Asset Incident" = RIMD,
 
         // Codeunits — execute
         codeunit "Asset Setup Management" = X,
@@ -43,6 +45,7 @@ permissionset 50051 "AST-ADMIN"
         codeunit "Asset Notification Management" = X,
         codeunit "Asset Alert Job" = X,
         codeunit "Asset Guided Experience" = X,
+        codeunit "Asset Incident Management" = X,
 
         // Pages — execute
         page "Asset Setup" = X,
@@ -77,6 +80,8 @@ permissionset 50051 "AST-ADMIN"
         page "Asset Accessories Subpage" = X,
         page "Asset Assignment Chart" = X,
         page "Asset Setup Wizard" = X,
+        page "Asset Incident List" = X,
+        page "Asset Incident Card" = X,
 
         // Reports
         report "Asset Register" = X,

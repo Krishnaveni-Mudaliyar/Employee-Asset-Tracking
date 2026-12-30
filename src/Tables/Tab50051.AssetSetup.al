@@ -68,6 +68,11 @@ table 50051 "Asset Setup"
             Caption = 'Clearance Nos.';
             TableRelation = "No. Series".Code;
         }
+        field(23; "Incident Nos."; Code[20])
+        {
+            Caption = 'Incident Nos.';
+            TableRelation = "No. Series".Code;
+        }
     }
     keys
     {

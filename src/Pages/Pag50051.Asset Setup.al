@@ -49,6 +49,11 @@ page 50051 "Asset Setup"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Disposal Nos. field.', Comment = '%';
                 }
+                field("Incident Nos."; Rec."Incident Nos.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the incident nos..';
+                }
                 field("Clearance Nos."; Rec."Clearance Nos.")
                 {
                     ApplicationArea = All;

@@ -140,6 +140,19 @@ pageextension 50051 "Fixed Asset Card Ext" extends "Fixed Asset Card"
                     CurrPage.Update(false);
                 end;
             }
+            action(ReportIncident)
+            {
+                ApplicationArea = All;
+                Caption = 'Report Incident';
+                ToolTip = 'Records damage, loss or theft for this asset.';
+
+                trigger OnAction()
+                var
+                    IncidentMgt: Codeunit "Asset Incident Management";
+                begin
+                    IncidentMgt.ReportIncident(Rec."No.");
+                end;
+            }
             action(ReturnAsset)
             {
                 ApplicationArea = All;
