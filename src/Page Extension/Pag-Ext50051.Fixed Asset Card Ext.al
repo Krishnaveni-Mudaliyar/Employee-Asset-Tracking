@@ -279,4 +279,16 @@ pageextension 50051 "Fixed Asset Card Ext" extends "Fixed Asset Card"
             }
         }
     }
+    trigger OnOpenPage()
+    var
+        LocationSecurity: Codeunit "Asset Location Security";
+        LocationFilter: Text;
+    begin
+        LocationFilter := LocationSecurity.GetFilter();
+        if LocationFilter <> '' then begin
+            Rec.FilterGroup(2);
+            Rec.SetFilter("FA Location Code", LocationFilter);
+            Rec.FilterGroup(0);
+        end;
+    end;
 }
