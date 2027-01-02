@@ -36,9 +36,17 @@ table 50067 "Asset Clearance Line"
             Caption = 'Action';
 
             trigger OnValidate()
+            var
+                ClearanceHeader: Record "Asset Clearance Header";
             begin
                 if Action <> Action::Transfer then
-                    "Transfer To Employee No." := '';
+                    "Transfer To Employee No." := ''
+                else
+                    if "Transfer To Employee No." <> '' then begin
+                        ClearanceHeader.Get("Clearance No.");
+                        if "Transfer To Employee No." = ClearanceHeader."Employee No." then
+                            Error('The asset cannot be transferred to the employee who is leaving.');
+                    end;
 
                 if Action <> Action::Return then
                     Clear("Return Condition");

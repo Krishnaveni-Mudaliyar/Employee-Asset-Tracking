@@ -17,6 +17,7 @@ table 50068 "Asset Assignment Accessory"
         field(3; Description; Text[100])
         {
             Caption = 'Description';
+            NotBlank = true;
         }
         field(4; Quantity; Integer)
         {
@@ -45,28 +46,28 @@ table 50068 "Asset Assignment Accessory"
         {
             Caption = 'Remarks';
         }
-        field(8; "Waived"; Boolean)
-        {
-            Caption = 'Waived';
-        }
-        field(9; "Waiver Reason"; Text[250])
-        {
-            Caption = 'Waiver Reason';
-        }
-        field(10; "Employee No."; Code[20])
-        {
-            Caption = 'Employee No.';
-            FieldClass = FlowField;
-            CalcFormula = lookup("Asset Assignment"."Employee No." where("No." = field("Assignment No.")));
-            Editable = false;
-        }
-        field(11; "Assignment Active"; Boolean)
-        {
-            Caption = 'Assignment Active';
-            FieldClass = FlowField;
-            CalcFormula = lookup("Asset Assignment".Active where("No." = field("Assignment No.")));
-            Editable = false;
-        }
+        // field(8; "Waived"; Boolean)
+        // {
+        //     Caption = 'Waived';
+        // }
+        // field(9; "Waiver Reason"; Text[250])
+        // {
+        //     Caption = 'Waiver Reason';
+        // }
+        // field(10; "Employee No."; Code[20])
+        // {
+        //     Caption = 'Employee No.';
+        //     FieldClass = FlowField;
+        //     CalcFormula = lookup("Asset Assignment"."Employee No." where("No." = field("Assignment No.")));
+        //     Editable = false;
+        // }
+        // field(11; "Assignment Active"; Boolean)
+        // {
+        //     Caption = 'Assignment Active';
+        //     FieldClass = FlowField;
+        //     CalcFormula = lookup("Asset Assignment".Active where("No." = field("Assignment No.")));
+        //     Editable = false;
+        // }
     }
     keys
     {
@@ -75,4 +76,12 @@ table 50068 "Asset Assignment Accessory"
             Clustered = true;
         }
     }
+
+    trigger OnInsert()
+    begin
+        TestField("Assignment No.");
+        TestField(Description);
+        if Returned then
+            "Returned Date" := Today();
+    end;
 }

@@ -38,11 +38,22 @@ table 50065 "Asset Stocktake Line"
         field(7; Counted; Boolean)
         {
             Caption = 'Counted';
+
+            trigger OnValidate()
+            begin
+                if not Counted then
+                    Clear("Counted Location Code");
+            end;
         }
         field(8; "Counted Location Code"; Code[10])
         {
             Caption = 'Counted Location Code';
             TableRelation = Location.Code;
+
+            trigger OnValidate()
+            begin
+                TestField(Counted, true);
+            end;
         }
         field(9; Result; Enum "Asset Stocktake Result")
         {

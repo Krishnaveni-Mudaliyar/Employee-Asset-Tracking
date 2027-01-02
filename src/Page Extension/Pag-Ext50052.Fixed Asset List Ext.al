@@ -221,16 +221,16 @@ pageextension 50052 "Fixed Asset List Ext" extends "Fixed Asset List"
             }
         }
     }
-    trigger OnOpenPage()
-    var
-        LocationSecurity: Codeunit "Asset Location Security";
-        LocationFilter: Text;
-    begin
-        LocationFilter := LocationSecurity.GetFilter();
-        if LocationFilter <> '' then begin
-            Rec.FilterGroup(2);
-            Rec.SetFilter("FA Location Code", LocationFilter);
-            Rec.FilterGroup(0);
-        end;
-    end;
+    // trigger OnOpenPage()
+    // var
+    //     LocationSecurity: Codeunit "Asset Location Security";
+    //     LocationFilter: Text;
+    // begin
+    //     LocationFilter := LocationSecurity.GetFilter();
+    //     if LocationFilter <> '' then begin
+    //         Rec.FilterGroup(2);
+    //         Rec.SetFilter("FA Location Code", LocationFilter);
+    //         Rec.FilterGroup(0);
+    //     end;
+    // end;
 }

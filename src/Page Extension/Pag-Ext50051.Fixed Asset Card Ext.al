@@ -44,6 +44,7 @@ pageextension 50051 "Fixed Asset Card Ext" extends "Fixed Asset Card"
                 field("Asset Status"; Rec."Asset Status")
                 {
                     ApplicationArea = All;
+                    Editable = false;
                     ToolTip = 'Specifies the IT asset lifecycle status of this fixed asset.', Comment = '%';
                 }
                 field("Asset Condition"; Rec."Asset Condition")
@@ -140,19 +141,19 @@ pageextension 50051 "Fixed Asset Card Ext" extends "Fixed Asset Card"
                     CurrPage.Update(false);
                 end;
             }
-            action(ReportIncident)
-            {
-                ApplicationArea = All;
-                Caption = 'Report Incident';
-                ToolTip = 'Records damage, loss or theft for this asset.';
+            // action(ReportIncident)
+            // {
+            //     ApplicationArea = All;
+            //     Caption = 'Report Incident';
+            //     ToolTip = 'Records damage, loss or theft for this asset.';
 
-                trigger OnAction()
-                var
-                    IncidentMgt: Codeunit "Asset Incident Management";
-                begin
-                    IncidentMgt.ReportIncident(Rec."No.");
-                end;
-            }
+            //     trigger OnAction()
+            //     var
+            //         IncidentMgt: Codeunit "Asset Incident Management";
+            //     begin
+            //         IncidentMgt.ReportIncident(Rec."No.");
+            //     end;
+            // }
             action(ReturnAsset)
             {
                 ApplicationArea = All;
@@ -279,16 +280,16 @@ pageextension 50051 "Fixed Asset Card Ext" extends "Fixed Asset Card"
             }
         }
     }
-    trigger OnOpenPage()
-    var
-        LocationSecurity: Codeunit "Asset Location Security";
-        LocationFilter: Text;
-    begin
-        LocationFilter := LocationSecurity.GetFilter();
-        if LocationFilter <> '' then begin
-            Rec.FilterGroup(2);
-            Rec.SetFilter("FA Location Code", LocationFilter);
-            Rec.FilterGroup(0);
-        end;
-    end;
+    // trigger OnOpenPage()
+    // var
+    //     LocationSecurity: Codeunit "Asset Location Security";
+    //     LocationFilter: Text;
+    // begin
+    //     LocationFilter := LocationSecurity.GetFilter();
+    //     if LocationFilter <> '' then begin
+    //         Rec.FilterGroup(2);
+    //         Rec.SetFilter("FA Location Code", LocationFilter);
+    //         Rec.FilterGroup(0);
+    //     end;
+    // end;
 }

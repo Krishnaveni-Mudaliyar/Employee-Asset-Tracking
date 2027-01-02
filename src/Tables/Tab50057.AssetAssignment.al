@@ -61,7 +61,6 @@ table 50057 "Asset Assignment"
             trigger OnValidate()
             begin
                 CheckAssignmentDates();
-                UpdateAssignmentType();
             end;
         }
         field(11; Acknowledged; Boolean)
@@ -129,26 +128,25 @@ table 50057 "Asset Assignment"
         AssetSetupManagement: Codeunit "Asset Setup Management";
 
     begin
-        TestField("Asset No.");
-        TestField("Employee No.");
-
         if "No." = '' then
             "No." := AssetSetupManagement.GetAssignmentNo();
+
+        TestField("Asset No.");
+        TestField("Employee No.");
 
         if "Assignment Date" = 0D then
             "Assignment Date" := WorkDate();
 
-        CheckAssignmentDates();
 
         "Assigned By" := CopyStr(UserId(), 1, MaxStrLen("Assigned By"));
         "Created Date-Time" := CurrentDateTime();
 
+        CheckAssignmentDates();
         UpdateAssignmentType();
     end;
 
     trigger OnModify()
     begin
-        CheckAssignmentDates();
         UpdateAssignmentType();
     end;
 

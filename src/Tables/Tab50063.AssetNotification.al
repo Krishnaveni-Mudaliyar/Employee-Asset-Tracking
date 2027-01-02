@@ -45,6 +45,8 @@ table 50063 "Asset Notification"
 
     trigger OnInsert()
     begin
+        TestField("Recipient User ID");
+        TestField(Message);
         "Created Date-Time" := CurrentDateTime();
     end;
 }

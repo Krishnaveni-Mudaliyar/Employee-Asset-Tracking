@@ -52,6 +52,9 @@ table 50061 "Asset Disposal"
         if "No." = '' then
             "No." := AssetSetupManagement.GetDisposalNo();
 
+        TestField("Asset No.");
+        TestField(Reason);
+
         if "Disposal Date" = 0D then
             "Disposal Date" := WorkDate();
 

@@ -21,6 +21,11 @@ table 50060 "Asset Maintenance"
         field(4; "End Date"; Date)
         {
             Caption = 'End Date';
+
+            trigger OnValidate()
+            begin
+                CheckMaintenanceDates();
+            end;
         }
         field(5; "Vendor No."; Code[20])
         {
@@ -31,6 +36,12 @@ table 50060 "Asset Maintenance"
         {
             Caption = 'Cost';
             DecimalPlaces = 0 : 2;
+
+            trigger OnValidate()
+            begin
+                if Cost < 0 then
+                    Error('Maintenance cost cannot be negative.');
+            end;
         }
         field(7; Description; Text[250])
         {
@@ -72,10 +83,30 @@ table 50060 "Asset Maintenance"
         if "No." = '' then
             "No." := AssetSetupManagement.GetMaintenanceNo();
 
+        TestField("Asset No.");
+
         if "Start Date" = 0D then
             "Start Date" := WorkDate();
 
         "Logged By" := CopyStr(UserId(), 1, MaxStrLen("Logged By"));
         "Created Date-Time" := CurrentDateTime();
+        CheckMaintenanceDates();
+    end;
+
+    trigger OnModify()
+    begin
+        CheckMaintenanceDates();
+        if Completed then
+            TestField("End Date");
+    end;
+
+    local procedure CheckMaintenanceDates()
+    begin
+        if ("Start Date" <> 0D) and ("End Date" <> 0D) and
+           ("End Date" < "Start Date") then
+            Error('End Date cannot be earlier than Start Date.');
+
+        if Cost < 0 then
+            Error('Maintenance cost cannot be negative.');
     end;
 }

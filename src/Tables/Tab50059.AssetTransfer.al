@@ -32,11 +32,13 @@ table 50059 "Asset Transfer"
         field(6; "From Location Code"; Code[20])
         {
             Caption = 'From Location Code';
+            TableRelation = "FA Location".Code;
             Editable = false;
         }
         field(7; "To Location Code"; Code[20])
         {
             Caption = 'To Location Code';
+            TableRelation = "FA Location".Code;
         }
         field(8; Remarks; Text[250])
         {
@@ -67,10 +69,15 @@ table 50059 "Asset Transfer"
     trigger OnInsert()
     var
         AssetSetupManagement: Codeunit "Asset Setup Management";
-
     begin
         if "No." = '' then
             "No." := AssetSetupManagement.GetTransferNo();
+
+        TestField("Asset No.");
+        TestField("From Employee No.");
+        TestField("To Employee No.");
+        if "From Employee No." = "To Employee No." then
+            Error('The asset cannot be transferred to the same employee.');
 
         if "Transfer Date" = 0D then
             "Transfer Date" := WorkDate();
