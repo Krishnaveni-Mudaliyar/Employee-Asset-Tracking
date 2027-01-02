@@ -38,11 +38,13 @@ page 50058 "Asset Request Card"
                 field("Department Code"; Rec."Department Code")
                 {
                     ApplicationArea = All;
+                    Editable = false;
                     ToolTip = 'Specifies the value of the Department Code field.', Comment = '%';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
+                    Editable = false;
                     ToolTip = 'Specifies the value of the Location Code field.', Comment = '%';
                 }
                 field(Reason; Rec.Reason)

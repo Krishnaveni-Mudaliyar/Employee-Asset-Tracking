@@ -27,6 +27,11 @@ table 50055 "Asset Request Header"
         field(3; "Request Date"; Date)
         {
             Caption = 'Request Date';
+
+            trigger OnValidate()
+            begin
+                CheckRequestDates();
+            end;
         }
         field(4; "Required Date"; Date)
         {
@@ -34,12 +39,7 @@ table 50055 "Asset Request Header"
 
             trigger OnValidate()
             begin
-                if ("Required Date" <> 0D) and
-                   ("Request Date" <> 0D) and
-                    ("Required Date" < "Request Date")
-                then
-                    Error(
-                        'Required Date cannot be earlier than Request Date');
+                CheckRequestDates();
             end;
         }
         field(5; "Department Code"; Code[20])
@@ -152,6 +152,15 @@ table 50055 "Asset Request Header"
 
     var
         DimMgt: Codeunit DimensionManagement;
+
+    local procedure CheckRequestDates()
+    begin
+        if ("Required Date" <> 0D) and
+           ("Request Date" <> 0D) and
+           ("Required Date" < "Request Date")
+        then
+            Error('Required Date cannot be earlier than Request Date.');
+    end;
 
     procedure ShowDimensions()
     begin

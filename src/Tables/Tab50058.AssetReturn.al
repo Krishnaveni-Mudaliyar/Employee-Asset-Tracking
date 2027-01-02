@@ -59,6 +59,9 @@ table 50058 "Asset Return"
         AssetSetupManagement: Codeunit "Asset Setup Management";
 
     begin
+        TestField("Asset No.");
+        TestField("Employee No.");
+
         if "No." = '' then
             "No." := AssetSetupManagement.GetReturnNo();
 

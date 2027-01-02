@@ -31,6 +31,11 @@ table 50057 "Asset Assignment"
         field(6; "Assignment Date"; Date)
         {
             Caption = 'Assignment Date';
+
+            trigger OnValidate()
+            begin
+                CheckAssignmentDates();
+            end;
         }
         field(7; "Assigned By"; Code[50])
         {
@@ -52,6 +57,12 @@ table 50057 "Asset Assignment"
         field(10; "Expected Return Date"; Date)
         {
             Caption = 'Expected Return Date';
+
+            trigger OnValidate()
+            begin
+                CheckAssignmentDates();
+                UpdateAssignmentType();
+            end;
         }
         field(11; Acknowledged; Boolean)
         {
@@ -118,11 +129,16 @@ table 50057 "Asset Assignment"
         AssetSetupManagement: Codeunit "Asset Setup Management";
 
     begin
+        TestField("Asset No.");
+        TestField("Employee No.");
+
         if "No." = '' then
             "No." := AssetSetupManagement.GetAssignmentNo();
 
         if "Assignment Date" = 0D then
             "Assignment Date" := WorkDate();
+
+        CheckAssignmentDates();
 
         "Assigned By" := CopyStr(UserId(), 1, MaxStrLen("Assigned By"));
         "Created Date-Time" := CurrentDateTime();
@@ -132,7 +148,18 @@ table 50057 "Asset Assignment"
 
     trigger OnModify()
     begin
+        CheckAssignmentDates();
         UpdateAssignmentType();
+    end;
+
+    local procedure CheckAssignmentDates()
+    begin
+        if ("Assignment Date" <> 0D) and
+           ("Expected Return Date" <> 0D) and
+           ("Expected Return Date" < "Assignment Date")
+        then
+            Error(
+                'Expected Return Date cannot be earlier than Assignment Date.');
     end;
 
     local procedure UpdateAssignmentType()

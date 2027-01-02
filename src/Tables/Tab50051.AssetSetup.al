@@ -68,15 +68,15 @@ table 50051 "Asset Setup"
             Caption = 'Clearance Nos.';
             TableRelation = "No. Series".Code;
         }
-        field(23; "Incident Nos."; Code[20])
-        {
-            Caption = 'Incident Nos.';
-            TableRelation = "No. Series".Code;
-        }
-        field(24; "Use Approval Stages"; Boolean)
-        {
-            Caption = 'Use Approval Stages';
-        }
+        // field(23; "Incident Nos."; Code[20])
+        // {
+        //     Caption = 'Incident Nos.';
+        //     TableRelation = "No. Series".Code;
+        // }
+        // field(24; "Use Approval Stages"; Boolean)
+        // {
+        //     Caption = 'Use Approval Stages';
+        // }
     }
     keys
     {

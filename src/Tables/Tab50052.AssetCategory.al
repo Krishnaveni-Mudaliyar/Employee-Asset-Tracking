@@ -8,10 +8,12 @@ table 50052 "Asset Category"
         field(1; "Code"; Code[20])
         {
             Caption = 'Code';
+            NotBlank = true;
         }
         field(2; Description; Text[100])
         {
             Caption = 'Description';
+            NotBlank = true;
         }
         field(3; Blocked; Boolean)
         {

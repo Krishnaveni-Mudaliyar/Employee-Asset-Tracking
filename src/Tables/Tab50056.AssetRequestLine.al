@@ -24,15 +24,13 @@ table 50056 "Asset Request Line"
             var
                 AssetCategory: Record "Asset Category";
             begin
-                if "Asset Category Code" = '' then
-                    exit;
+                if "Asset Category Code" <> '' then begin
+                    AssetCategory.Get("Asset Category Code");
 
-                AssetCategory.Get("Asset Category Code");
-
-                if AssetCategory.Blocked then
-                    Error(
-                        'Asset Category %1 is blocked and cannot be requested.',
-                        "Asset Category Code");
+                    if AssetCategory.Blocked then
+                        Error('Asset Category %1 is blocked and cannot be requested.', "Asset Category Code");
+                end;
+                ValidateSubCategorySelection();
             end;
         }
         field(4; "Asset Sub Category Code"; Code[20])
@@ -41,26 +39,8 @@ table 50056 "Asset Request Line"
             TableRelation = "Asset Sub Category".Code;
 
             trigger OnValidate()
-            var
-                AssetSubCategory: Record "Asset Sub Category";
             begin
-                if "Asset Sub Category Code" = '' then
-                    exit;
-
-                AssetSubCategory.Get("Asset Sub Category Code");
-
-                if AssetSubCategory.Blocked then
-                    Error(
-                        'Asset sub category %1 is blocked and cannot be requested.',
-                        "Asset Sub Category Code");
-
-                if ("Asset Category Code" <> '') and
-                        (AssetSubCategory."Category Code" <> "Asset Category Code")
-                        then
-                    Error(
-                        'Asset sub category %1 does not belong to asset category %2.',
-                        "Asset Sub Category Code",
-                        "Asset Category Code");
+                ValidateSubCategorySelection();
             end;
         }
         field(5; Description; Text[100])
@@ -135,4 +115,38 @@ table 50056 "Asset Request Line"
         }
         key(Category; "Asset Category Code", "Asset Sub Category Code") { }
     }
+
+    local procedure ValidateSubCategorySelection()
+    var
+        AssetCategory: Record "Asset Category";
+        AssetSubCategory: Record "Asset Sub Category";
+    begin
+        if "Asset Sub Category Code" = '' then
+            exit;
+
+        AssetSubCategory.Get("Asset Sub Category Code");
+
+        if AssetSubCategory.Blocked then
+            Error(
+                'Asset sub category %1 is blocked and cannot be requested.',
+                "Asset Sub Category Code");
+
+        if "Asset Category Code" <> '' then
+            if AssetSubCategory."Category Code" <> "Asset Category Code" then
+                Error(
+                    'Asset sub category %1 does not belong to asset category %2.',
+                    "Asset Sub Category Code",
+                    "Asset Category Code");
+
+        if AssetSubCategory."Category Code" = '' then
+            Error(
+                'Asset sub category %1 is not linked to an asset category.',
+                "Asset Sub Category Code");
+
+        AssetCategory.Get(AssetSubCategory."Category Code");
+        if AssetCategory.Blocked then
+            Error(
+                'Parent asset category %1 is blocked and cannot be requested.',
+                AssetSubCategory."Category Code");
+    end;
 }
